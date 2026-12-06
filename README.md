@@ -45,7 +45,7 @@ Print with multiple colors or materials using Klipper and AFC. AFC handles filam
 
 Insert a Bambu-tagged spool and BridgeBox reads its material, color, and temperature information automatically.
 
-With Spoolman 0.27 or newer, each tag is linked to its spool with Spoolman's own tag links, so the spool is found again in whichever bay it goes into. Multi-color spools come in with every color, silk ones as coaxial and the rest as a gradient. For a tag Spoolman doesn't know yet, open its Add tag dialog and put the spool in a bay: the scan fills it in. Or turn on `auto_spoolman_create` and AFC makes a new spool from the tag.
+With Spoolman 0.27 or newer, each tag is linked to its spool with Spoolman's own tag links, so the spool is found again in whichever bay it goes into. Multi-color spools come in with every color and the way they run, from Bambu's list for Bambu spools and from SpoolmanDB for other brands. For a tag Spoolman doesn't know yet, open its Add tag dialog and put the spool in a bay: the scan fills it in. Or turn on `auto_spoolman_create` and AFC makes a new spool from the tag.
 
 ### Remaining filament tracking
 

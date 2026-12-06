@@ -48,8 +48,20 @@ It needs Spoolman set up in `moonraker.conf`. With it:
 
 ## Multi-color spools
 
-A tag carries every color of a multi-color spool but not how they run. Silk multi-color spools go to the lane and to
-Spoolman as coaxial, every other multi-color spool as a gradient.
+A tag doesn't say whether a multi-color spool's colors run along its length (a gradient) or side by side (coaxial), and
+an AMS reports only the first color. AFC fills in every color and the direction for the lane and for a spool it creates
+in Spoolman:
+
+- **Bambu spools.** AFC carries Bambu's list of its multi-color filaments and finds the spool by the color code on its
+  tag. It works with no Spoolman and no internet. From an AMS bay it uses the code the bridge passes along (bridge
+  firmware AFC-3.06 and newer), or else the tag's material and first color.
+- **Other brands.** AFC searches Spoolman's own copy of SpoolmanDB (Spoolman 0.26 or newer) for the brand's filaments of
+  that material, and takes the direction of the one that holds every color on the tag. Spoolman keeps that copy on
+  disk, so it still answers when the printer is offline. If Spoolman has none yet, AFC tries again 10 minutes later.
+- **Anything else.** A spool neither one knows goes in as coaxial when its name says silk, otherwise as a gradient.
+
+A direction already set on the Spoolman filament is kept. To set a lane's yourself, use
+`SET_COLOR LANE=<lane> COLORS=<color>,<color> COLOR_MODE=<gradient|coaxial>`.
 
 ## Measuring what is left
 
