@@ -11,6 +11,8 @@ the printer's cable from the buffer and plug the BridgeBox cable in its place.
 
 - **Boxed units (AMS 1, AMS 2 Pro) and AMS HT:** keep the stock buffer and the stock cables between units. Connect
   the units to each other exactly as they would be on a Bambu printer. BridgeBox finds every unit on the bus by itself.
+- **BMCU:** plug it into the bus the way it would go on its Bambu printer. See [BMCU](bmcu.md).
+- **Filament switch:** it goes on the bus with the units. See [Filament Switch](filament-switch.md).
 - **AMS Lite:** it has no buffer. BridgeBox goes on the AMS Lite's own cable, in the place of the A1, and nothing else
   can share that bus. See [AMS Lite](ams-lite.md).
 

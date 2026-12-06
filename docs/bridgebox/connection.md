@@ -6,7 +6,7 @@ BridgeBox by itself, so there is never a key to type.
 ## USB
 
 ```ini
-[AFC_BridgeBox chain1]
+[AFC_BridgeBox Chain_1]
 serial_port: auto
 ```
 
@@ -42,7 +42,7 @@ then `RESTART`. The chain then takes the next free BridgeBox it finds on USB.
     1. Start with the BridgeBox on USB and add `connection: wifi` to its section:
 
         ```ini
-        [AFC_BridgeBox chain1]
+        [AFC_BridgeBox Chain_1]
         serial_port: auto
         connection: wifi
         ```
@@ -65,11 +65,15 @@ then `RESTART`. The chain then takes the next free BridgeBox it finds on USB.
     3. Put that address in the section in place of `serial_port: auto`:
 
         ```ini
-        [AFC_BridgeBox chain1]
+        [AFC_BridgeBox Chain_1]
         serial_port: tcp://192.168.1.50:8888
         ```
 
     4. Restart Klipper. It stores the link key on the BridgeBox at the first connect.
+
+    A BridgeBox that another printer set up keeps that printer's link key and turns this one away. Plug it into this
+    printer's USB once and Klipper gives it this printer's key by itself, even with the chain on `tcp://`, or run
+    `AFC_BRIDGEBOX_RESET_WIFI` on the other printer first.
 
     !!! tip
 
@@ -81,7 +85,7 @@ then `RESTART`. The chain then takes the next free BridgeBox it finds on USB.
     over USB once per start:
 
     ```ini
-    [AFC_BridgeBox chain1]
+    [AFC_BridgeBox Chain_1]
     serial_port: auto
     connection: wifi
     wifi_ssid: YOUR_NETWORK

@@ -15,8 +15,9 @@ open. To use an AMS with a Bambu printer again, unplug it from the BridgeBox and
 | AMS 2 Pro | 4 | Up to 4 boxed units per BridgeBox | Yes, up to 65 °C |
 | AMS HT | 1 | Up to 8 per BridgeBox | Yes, up to 85 °C |
 | AMS Lite | 4 | One, on a BridgeBox of its own | No |
+| BMCU | 4 | Counts as a boxed unit | No |
 
-A single BridgeBox runs up to four boxed units (AMS 1 and AMS 2 Pro in any mix) plus eight AMS HT units, for a total
+A single BridgeBox runs up to four boxed units (AMS 1, AMS 2 Pro and BMCU in any mix) plus eight AMS HT units, for a total
 of 24 lanes. That limit comes from how Bambu addresses units on the bus, not from AFC. You can add a second BridgeBox
 to the same printer if you need more lanes or a second extruder.
 
@@ -24,6 +25,10 @@ to the same printer if you need more lanes or a second extruder.
 
     The AMS Lite has no buffer and no dryer, so it runs on a BridgeBox of its own. See [AMS Lite](ams-lite.md) for how
     it works and what is different about it.
+
+!!! note "BMCU"
+
+    A BMCU is a community-built unit that stands in for an AMS 1. It has no tag reader. See [BMCU](bmcu.md).
 
 ## How it works
 
@@ -70,6 +75,11 @@ AFC detects failed loads and jams, retries when it can and pauses the print when
 during a print, AFC pauses the print after 5 seconds of silence; a load in progress rides out 12 seconds.
 
 When filament runs out, AFC can pause the print or switch to a runout lane, as with any other AFC unit.
+
+### Filament switch
+
+With Bambu Lab's filament switch on the bus, a lane can load into either of two extruders. AFC sets the switch for
+every load and moves lanes between the extruders as a print needs them. See [Filament Switch](filament-switch.md).
 
 ### Hot-swap
 

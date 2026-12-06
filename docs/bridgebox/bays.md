@@ -21,7 +21,7 @@ unit comes online it **claims** a bay of its kind, and the bay's lanes and `T#` 
 2. Once it has stayed online for 15 seconds (`enroll_grace`), the bay is **saved** for it. The console says:
 
     ```
-    AFC_BridgeBox chain1: saved <UID> on Bambu_AMS_1 (lane0-lane3); it comes back there after a restart.
+    AFC_BridgeBox Chain_1: saved <UID> on Bambu_AMS_1 (lane0-lane3); it comes back there after a restart.
     ```
 
 3. From then on the bay is reserved for that unit. After a restart, or when it is plugged back in, it returns to the
@@ -68,8 +68,11 @@ own, the first AMS gets `T0` - `T3`; beside a unit already on `T0` - `T3`, it ge
 
 - A unit with a saved bay keeps its `T#` while it is unplugged and across restarts.
 - `SET_MAP` and AFC's other mapping commands change a Bambu lane's `T#` like any other lane, and the change is saved.
-- When a unit is retired with `AFC_BRIDGEBOX_FORGET`, the next start packs the other Bambu `T#` down into the freed
-  ones. Lane numbers and names stay.
+- At any start that finds a gap in the Bambu `T#` (a lower one free, or two lanes saved with the same one), the
+  chain packs them down in lane order. That covers a unit retired with `AFC_BRIDGEBOX_FORGET`. Lane numbers and
+  names stay.
+- `AFC_BRIDGEBOX_PACK` does the same with no restart, outside a print. The `T#` saved for an unplugged unit pack down
+  with the rest, and a `T#` that a macro or another unit's lane holds stays where it is.
 
 ## Unplugging a unit
 
@@ -93,9 +96,11 @@ own, the first AMS gets `T0` - `T3`; beside a unit already on `T0` - `T3`, it ge
 | `AFC_BRIDGEBOX_UNASSIGN UID=<uid>` | Frees a unit's bay but keeps what the chain learned about the unit. |
 | `AFC_BRIDGEBOX_FORGET UID=<uid>` | Retires a unit for good and frees its bay. Without arguments it opens a picker. |
 | `AFC_BRIDGEBOX_REPLACE UID=<new> OLD=<old>` | Puts a new unit on an offline unit's bay. |
+| `AFC_BRIDGEBOX_PACK` | Packs the Bambu `T#` down in lane order. |
+| `AFC_BRIDGEBOX_STATUS` | Lists every chain with its board, link and extruder, and each unit on a bay with its lanes, `T#` and spools. |
 
 Use a unit's UID or its bay name. `AFC_BAMBU_UIDS` lists the UIDs on the bus. On a printer with more than one
-BridgeBox, add `CHAIN=<name>` for any chain but the first, such as `AFC_BRIDGEBOX_BAYS CHAIN=chain2` (see
+BridgeBox, add `CHAIN=<name>` for any chain but the first, such as `AFC_BRIDGEBOX_BAYS CHAIN=Chain_2` (see
 [More than one BridgeBox](commands.md)).
 
 !!! note "A lane loaded to the toolhead"

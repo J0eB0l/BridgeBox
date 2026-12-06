@@ -7,8 +7,8 @@ weight and state, each unit's temperature and humidity, and the dryer controls o
 board under another name, so one left over from a Bambu printer works too.
 
 <figure markdown="span">
-  ![BridgeBox display screens](../assets/images/bridgebox/panel-light-156.webp#only-light){ width="520" loading=lazy }
-  ![BridgeBox display screens](../assets/images/bridgebox/panel-dark-156.webp#only-dark){ width="520" loading=lazy }
+  ![BridgeBox display screens](../assets/images/bridgebox/panel-light-166.webp#only-light){ width="520" loading=lazy }
+  ![BridgeBox display screens](../assets/images/bridgebox/panel-dark-166.webp#only-dark){ width="520" loading=lazy }
   <figcaption>The home screen, the unit list with All AFC units ticked, an AMS HT card with its dryer controls, and the popup a tapped spool opens.</figcaption>
 </figure>
 
@@ -29,55 +29,126 @@ board under another name, so one left over from a Bambu printer works too.
   its buffer when it has one.
 - **Dryer Menu.** An AMS 2 Pro, AMS HT, ACE or ACE 2 card has a Dryer Menu: pick a temperature and time, then start or
   stop a cycle. It only offers what each unit accepts.
+- **Printers.** The printer button at the right of the top bar names the printer on screen and switches between
+  every printer the panel has logged into: see [Printers](#printers).
+- **Filament switch.** A unit on a filament switch shows the extruders it feeds, and Load asks which one: see
+  [Filament switch](#filament-switch).
 - **Flash AMS.** Updates an AMS unit to Bambu's firmware from the panel: see [Flash AMS](#flash-ams).
 
 ## The files
 
 Both are in `firmwares/BridgeBox_Display/` in the AFC-Klipper-Add-On folder.
 
-| File | Flash at | Keeps saved WiFi and printer | Use it for |
-|------|----------|------------------------------|------------|
-| `bridgebox-full-0x0.bin` | `0x0` | No | The first flash, and recovery |
+| File | Flash at | Keeps saved WiFi and printers | Use it for |
+|------|----------|-------------------------------|------------|
+| `bridgebox-full-0x0.bin` | `0x0` | No over USB, yes from the update page | The first flash, recovery, and bootloader changes |
 | `bridgebox-update-app-0x10000.bin` | `0x10000` | Yes | Every update after that |
 
 ## First flash
 
-This replaces the stock BTT firmware. You need a computer with Python and esptool (`pip install esptool`).
+This replaces the stock BTT firmware. It works from the printer's Raspberry Pi over SSH, or from any computer with
+Python. These steps use esptool 5, whose commands are spelled with dashes (`flash-id`, `write-flash`).
 
-1. **Connect the panel's USB-C to the computer.** It shows up as a CH340 serial port: `/dev/ttyUSB0` on Linux, a `COM`
-   port on Windows, `/dev/cu.wchusbserial...` on a Mac. Use your port in place of `/dev/ttyUSB0` below.
-2. **Check it is the right board.** This only reads:
-
-    ```bash
-    esptool.py -p /dev/ttyUSB0 flash_id
-    ```
-
-    Look for `Chip is ESP32-S3` and a 16 MB flash.
-
-3. **Flash the full image:**
+1. **Get esptool 5.** On a Pi, put it in its own folder:
 
     ```bash
-    esptool.py -p /dev/ttyUSB0 -b 460800 write_flash 0x0 bridgebox-full-0x0.bin
+    python3 -m venv ~/esptool-venv
+    ~/esptool-venv/bin/pip install "esptool>=5,<6"
     ```
 
-    The panel restarts into setup.
+    On Windows or a Mac, `pip install "esptool>=5,<6"` and run plain `esptool` in place of
+    `~/esptool-venv/bin/esptool` below.
 
-!!! tip
+2. **Download the images:**
 
-    Newer esptool installs name the command `esptool` instead of `esptool.py`. The rest of the line is the same.
+    ```bash
+    mkdir -p ~/bridgebox_display && cd ~/bridgebox_display
+    wget -O bridgebox-full-0x0.bin https://raw.githubusercontent.com/J0eB0l/AFC-Klipper-Add-On/BridgeBox/firmwares/BridgeBox_Display/bridgebox-full-0x0.bin
+    wget -O bridgebox-update-app-0x10000.bin https://raw.githubusercontent.com/J0eB0l/AFC-Klipper-Add-On/BridgeBox/firmwares/BridgeBox_Display/bridgebox-update-app-0x10000.bin
+    ```
+
+3. **Connect the panel's USB-C and find its port.** It is a CH340 serial port, listed by
+   `ls -l /dev/serial/by-id/` as `usb-1a86_USB_Serial-if00-port0`. If more than one `1a86` port is listed, unplug the
+   panel, list again and take the one that went away. Never flash a port Klipper uses. On Windows it is a `COM` port,
+   on a Mac `/dev/cu.wchusbserial...`.
+4. **Check it is the right board.** This only reads:
+
+    ```bash
+    ~/esptool-venv/bin/esptool --chip esp32s3 -p /dev/serial/by-id/usb-1a86_USB_Serial-if00-port0 flash-id
+    ```
+
+    Look for `Chip type: ESP32-S3` and `Detected flash size: 16MB`.
+
+5. **Flash the full image.** `--erase-all` clears the stock firmware first:
+
+    ```bash
+    ~/esptool-venv/bin/esptool --chip esp32s3 -p /dev/serial/by-id/usb-1a86_USB_Serial-if00-port0 -b 460800 --after watchdog-reset write-flash --erase-all 0x0 bridgebox-full-0x0.bin
+    ```
+
+    It ends with `Hash of data verified.` and the panel restarts into setup.
 
 ## Setup on the panel
 
 The panel walks through this on its first start:
 
-1. **Choose your network** and enter its password. Leave it blank for an open network.
-2. **Moonraker address:** the printer the BridgeBox is plugged into, for example `http://192.168.1.50`.
+1. **Choose your network** and enter its password. Leave it blank for an open network. The panel joins the network
+   to check the password before going on.
+2. **Moonraker address:** the printer the BridgeBox is plugged into, for example `http://192.168.1.50`. A port typed
+   on the end (`:7125`) moves to the next step, and a missing `http://` is added.
 3. **Port:** `7125` unless you moved Moonraker.
 4. **API key:** usually blank.
 
 It saves, restarts and connects. The units appear by themselves once the printer reports them.
 
-To move the panel to another network or printer, press **Log out** in the top bar and confirm.
+## Printers
+
+The panel keeps every printer it has logged into, up to eight. The printer button at the right of the top bar names
+the one on screen, the way Mainsail or Fluidd name it: their printer name, else the printer's hostname.
+
+=== "Switch"
+
+    ![The Printers list: four saved printers, the one on screen marked Showing, the others with their state and print progress](../assets/images/bridgebox/display-printers-166.webp){ width="520" loading=lazy }
+
+    Tap the printer button for the list. Each printer shows its address, its state and how far a print has got. Tap
+    one to switch to it. The panel switches on the spot, with no restart, on the same WiFi.
+
+=== "Add"
+
+    **+ Add printer** asks for the new printer's address, port and API key, as in setup, then restarts on it. The
+    printer it was showing stays in the list.
+
+=== "Delete"
+
+    ![A saved printer swiped left, with a red Delete button](../assets/images/bridgebox/display-printers-delete-166.webp){ width="520" loading=lazy }
+
+    Swipe a saved printer left to show its **Delete** button, and tap it. The printer on screen can't be deleted:
+    switch to another one first.
+
+=== "Settings"
+
+    ![The Settings sheet: Flash AMS under AMS firmware, then Change WiFi and Log out under Network and printers](../assets/images/bridgebox/display-settings-166.webp){ width="520" loading=lazy }
+
+    **Settings > Change WiFi** moves the panel to another network and keeps the saved printers. **Settings > Log
+    out** forgets the network and every saved printer, and starts setup again.
+
+## Filament switch
+
+On a printer with a [filament switch](filament-switch.md), the panel shows where each lane loads.
+
+=== "Unit"
+
+    ![An AMS 2 Pro card with a SWITCH E0/E1 chip, and each bay saying Loads to E0 or Loads to E1](../assets/images/bridgebox/display-switch-home-166.webp){ width="520" loading=lazy }
+
+    A unit on a switch inlet carries a **SWITCH** chip naming the extruders its outlets feed, and each bay says which
+    extruder its lane loads to.
+
+=== "Load"
+
+    ![Load T0 lane1, through the filament switch: E0, the lane is set to it, or E1, moves the lane to it](../assets/images/bridgebox/display-switch-load-166.webp){ width="520" loading=lazy }
+
+    **Load** on such a lane asks which extruder to load it into. Picking the one it is set to loads it; picking the
+    other moves the lane there first, then loads it. The question only comes up while the switch answers and is
+    calibrated.
 
 ## Updating
 
@@ -86,13 +157,24 @@ Both ways keep the saved network and printer.
 === "From a browser"
 
     The panel serves its own update page; its address is on the Settings sheet (the cog in the top bar). Open that
-    address, choose `bridgebox-update-app-0x10000.bin` on the **Panel** card and press **Update panel**.
+    address, choose `bridgebox-update-app-0x10000.bin` on the **Panel** card and press **Update panel**. The panel
+    shows `Updating NN%`, then restarts on the new version.
+
+    The page also takes `bridgebox-full-0x0.bin` and still keeps the saved network and printers. Use it when a
+    release changes the bootloader: the app image alone leaves the old bootloader in place. Don't switch the panel off
+    while it says `Updating 100%`.
+
+=== "From OrcaSlicer"
+
+    The panel leaves its address and version with the printer it shows, in Moonraker's database (namespace
+    `bridgebox_display`, one item per panel). OrcaSlicer's AFC build lists the panel on its Update page from there and
+    updates it through the panel's own page.
 
 === "Over USB"
 
     ```bash
-    esptool.py -p /dev/ttyUSB0 -b 460800 --after no_reset write_flash 0x10000 bridgebox-update-app-0x10000.bin
-    esptool.py -p /dev/ttyUSB0 erase_region 0xe000 0x2000
+    ~/esptool-venv/bin/esptool --chip esp32s3 -p /dev/serial/by-id/usb-1a86_USB_Serial-if00-port0 -b 460800 --after no-reset write-flash 0x10000 bridgebox-update-app-0x10000.bin
+    ~/esptool-venv/bin/esptool --chip esp32s3 -p /dev/serial/by-id/usb-1a86_USB_Serial-if00-port0 --after watchdog-reset erase-region 0xe000 0x2000
     ```
 
     The second command makes the panel start the image just written. After a browser update it may be running from
@@ -107,7 +189,7 @@ that up first: [Updating the AMS units](firmware.md#updating-the-ams-units) says
 
 === "Open it"
 
-    ![The Settings sheet, with Flash AMS under AMS firmware](../assets/images/bridgebox/flash-ams-settings.webp){ width="520" loading=lazy }
+    ![The Settings sheet, with Flash AMS under AMS firmware](../assets/images/bridgebox/display-settings-166.webp){ width="520" loading=lazy }
 
     Open **Settings** (the cog in the top bar) and press **Flash AMS**.
 
@@ -152,9 +234,9 @@ The panel's update page has the same on its **AMS** card: pick the unit and the 
 
 | The panel shows | Meaning |
 |-----------------|---------|
-| `No WiFi` | It cannot join the saved network. Log out and run setup again. |
-| `No answer at that address` | The Moonraker address or port is wrong, or the printer is off. |
-| `HTTP 401 -- API key?` | Moonraker does not trust the panel. Add the panel's network to `trusted_clients` under `[authorization]` in `moonraker.conf`, or log out and enter Moonraker's API key in setup. |
+| `No WiFi` | It cannot join the saved network. Use **Settings > Change WiFi**. |
+| `No answer at that address` | The Moonraker address or port is wrong, or the printer is off. A printer with a static address whose netmask is narrower than the network (a `/24` on a `/22` network, say) doesn't answer a panel outside that range. |
+| `HTTP 401 -- API key?` | Moonraker does not trust the panel. Add the panel's network to `trusted_clients` under `[authorization]` in `moonraker.conf`, or add the printer again with Moonraker's API key (**+ Add printer**, then delete the old entry). |
 | No units | Check the units show online in Mainsail or Fluidd first. |
 | Nothing, or it keeps restarting, after a USB flash | Flash the full image again. |
 

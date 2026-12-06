@@ -29,19 +29,27 @@ Add the Spoolman section to link tags to spools:
 
 It needs Spoolman set up in `moonraker.conf`. With it:
 
-- **Each tag is linked to its spool.** With Spoolman 0.27 or newer, the tag is stored on the spool itself, so the
-  spool is found again in whichever bay it goes into.
+- **Each tag is linked to its spool.** With Spoolman 0.27 or newer, AFC uses Spoolman's own tag links, so the spool
+  is found again in whichever bay it goes into. A tag on an archived spool moves to the spool it is read on now, and a
+  tag linked to a filament finds that filament's only spool, or makes one when it has none. An older Spoolman keeps
+  the tags in the spool's `card_uids` field, and tags an older AFC left there are linked natively the next time the
+  spool is touched.
 - **New spools from a tag.** For a tag Spoolman doesn't know yet, open the spool's **Add tag** dialog in Spoolman and
   put the spool in a bay: the scan fills it in. Or turn on `auto_spoolman_create` and AFC makes a new spool from the
   tag by itself:
 
     ```ini
-    [AFC_BridgeBox chain1]
+    [AFC_BridgeBox Chain_1]
     auto_spoolman_create: True
     ```
 
 - **Remaining weight.** What the AMS measures is written back to the spool. Set `sync_measured_to_spoolman: False` in
   the chain section to stop that.
+
+## Multi-color spools
+
+A tag carries every color of a multi-color spool but not how they run. Silk multi-color spools go to the lane and to
+Spoolman as coaxial, every other multi-color spool as a gradient.
 
 ## Measuring what is left
 
@@ -70,7 +78,8 @@ web interface.
 !!! note
 
     Untagged spools can't be measured. They keep the weight Spoolman or you set, and AFC counts it down as it prints.
-    The AMS Lite does not measure either; see [AMS Lite](ams-lite.md).
+    The AMS Lite does not measure either; see [AMS Lite](ams-lite.md). A [BMCU](bmcu.md) neither measures nor reads
+    tags.
 
 ## Re-reading a tag
 

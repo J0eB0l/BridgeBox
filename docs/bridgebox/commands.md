@@ -10,10 +10,10 @@ command prints its usage when run without arguments.
 
     `AFC_BAMBU_UIDS` and the `AFC_BRIDGEBOX_*` commands act on one chain at a time. Without `CHAIN=`, they act on the first chain in your
     config. To reach another chain, add `CHAIN=` with the name from its section header. For
-    `[AFC_BridgeBox chain2]`:
+    `[AFC_BridgeBox Chain_2]`:
 
     ```
-    AFC_BRIDGEBOX_BAYS CHAIN=chain2
+    AFC_BRIDGEBOX_BAYS CHAIN=Chain_2
     ```
 
     This goes for `AFC_BAMBU_UIDS`, `AFC_BRIDGEBOX_BAYS`, `AFC_BRIDGEBOX_ASSIGN`, `AFC_BRIDGEBOX_UNASSIGN`,
@@ -31,7 +31,16 @@ any chain but the first.
 
 ```
 AFC_BAMBU_UIDS
-AFC_BAMBU_UIDS CHAIN=chain2
+AFC_BAMBU_UIDS CHAIN=Chain_2
+```
+
+### AFC_BRIDGEBOX_STATUS
+
+Lists every BridgeBox chain on the printer in config order: its board and firmware, how it is linked, the extruder it
+feeds, and each unit on a bay with its lanes, their `T#` and spools.
+
+```
+AFC_BRIDGEBOX_STATUS
 ```
 
 -----
@@ -47,7 +56,7 @@ one chain; add `CHAIN=<chain>` for any chain but the first.
 
 ```
 AFC_BRIDGEBOX_BAYS
-AFC_BRIDGEBOX_BAYS CHAIN=chain2
+AFC_BRIDGEBOX_BAYS CHAIN=Chain_2
 ```
 
 ### AFC_BRIDGEBOX_ASSIGN
@@ -84,6 +93,16 @@ opens a popup to pick the bay.
 
 ```
 AFC_BRIDGEBOX_REPLACE UID=<new uid> OLD=Bambu_AMS_3
+```
+
+### AFC_BRIDGEBOX_PACK
+
+Packs the `T#` of every BridgeBox lane down into the lowest free ones, in lane order, with no restart. The `T#` saved
+for an unplugged unit pack down with them, and a `T#` that a macro or another unit's lane holds stays where it is. Not
+during a print.
+
+```
+AFC_BRIDGEBOX_PACK
 ```
 
 !!! note
@@ -162,7 +181,8 @@ AFC_BAMBU_HEATER_STOP UNIT=Bambu_AMS_HT_1
 
 ### AFC_BAMBU_RECOVER
 
-Recovers a stuck or failed load: stops the motion and reels the lane's filament back to its bay.
+Recovers a stuck or failed load: stops the motion and reels the lane's filament back to its bay. A unit latched in
+its error state is homed again first; one that stays latched is left alone, with nothing reeled back.
 
 ```
 AFC_BAMBU_RECOVER LANE=lane2
@@ -203,7 +223,8 @@ See [Firmware Updates](firmware.md).
 ### AFC_BAMBU_FLASH
 
 Sends a firmware image to the BridgeBox, which writes its own flash. `APPLY=0` transfers and checks it without
-writing; `ABORT=1` clears a stuck transfer. `UNIT` picks the BridgeBox through any unit on it.
+writing; `ABORT=1` clears a stuck transfer. `UNIT` picks the BridgeBox through any unit on it. `FILE` is
+`signed_s3.bin` or `signed_c3.bin`, by the BridgeBox's chip; AFC refuses an image made for the other one.
 
 ```
 AFC_BAMBU_FLASH UNIT=Bambu_AMS_1 FILE=signed_s3.bin APPLY=0
@@ -230,6 +251,13 @@ AFC_BAMBU_VERSION UNIT=Bambu_AMS_1
 
 -----
 
+## Filament switch
+
+The filament switch commands (`AFC_BRIDGEBOX_SWITCH_ASSIGN`, `_SETUP`, `_IDENTIFY`, `_CALIBRATION`, `_OUTLET`,
+`_ROUTE`, `_ADD`, `_FORGET`, `_REMOVE`) are on the [Filament Switch](filament-switch.md#commands) page.
+
+-----
+
 ## Advanced
 
 These are for diagnosing a problem or tuning a unit by hand. You should not need them in normal use.
@@ -245,4 +273,5 @@ These are for diagnosing a problem or tuning a unit by hand. You should not need
 | `AFC_BAMBU_BUFFER_PROBE UNIT=<unit>` | Print the AMS buffer's raw reading. |
 | `AFC_BAMBU_SAVEIDS UNIT=<unit>` | Commit the configured unit UIDs to the BridgeBox. |
 | `AFC_BAMBU_SNIFF UNIT=<unit> ON=<0 or 1>` | Put the BridgeBox into listen-only mode on the bus. |
+| `AFC_BRIDGEBOX_SWITCH CHAIN=<chain> ROUTE=<0-3>` | Set the filament switch's actuators by hand (0 releases it), or show them without `ROUTE`. |
 | `AFC_BAMBU_AUTOSCAN UNIT=<unit> ON=<0 or 1>` | Turn the scan AFC sends when a spool goes in on or off. With it off, the AMS still reads the tag in its own sequence. |

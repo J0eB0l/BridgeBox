@@ -72,3 +72,5 @@ finds it again in any tray. An untagged spool loads and prints the same; you set
 - **No measuring.** The AMS Lite can't measure what is left on a spool, on an A1 or on a BridgeBox. Its lanes keep the
   weight Spoolman or you set.
 - **No drying, no humidity.** It has no heater and no humidity sensor.
+
+[Next step: BMCU](bmcu.md){ .md-button }

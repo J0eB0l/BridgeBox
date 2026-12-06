@@ -4,7 +4,7 @@
 
 BridgeBox connects a stock Bambu AMS to a Klipper printer through AFC-Klipper-Add-On (AFC). No need to Open<sup>the</sup>AMS, replace its board, or change its firmware.
 
-Running on hardware: AMS 1, AMS 2 Pro, AMS HT, and AMS Lite.
+Running on hardware: AMS 1, AMS 2 Pro, AMS HT, AMS Lite, BMCU, and Bambu's filament switch.
 
 The full page: **[bridgebox.dev](https://bridgebox.dev/)**
 
@@ -45,7 +45,7 @@ Print with multiple colors or materials using Klipper and AFC. AFC handles filam
 
 Insert a Bambu-tagged spool and BridgeBox reads its material, color, and temperature information automatically.
 
-With Spoolman 0.27 or newer, each tag is linked to its spool, so the spool is found again in whichever bay it goes into. For a tag Spoolman doesn't know yet, open its Add tag dialog and put the spool in a bay: the scan fills it in. Or turn on `auto_spoolman_create` and AFC makes a new spool from the tag.
+With Spoolman 0.27 or newer, each tag is linked to its spool with Spoolman's own tag links, so the spool is found again in whichever bay it goes into. Multi-color spools come in with every color, silk ones as coaxial and the rest as a gradient. For a tag Spoolman doesn't know yet, open its Add tag dialog and put the spool in a bay: the scan fills it in. Or turn on `auto_spoolman_create` and AFC makes a new spool from the tag.
 
 ### Remaining filament tracking
 
@@ -71,9 +71,17 @@ When filament runs out, AFC can pause the print or switch to a configured backup
 
 ### Multiple AMS units
 
-A single BridgeBox supports up to four AMS 1/AMS 2 Pro units plus eight AMS HT units, for a total of 24 filament slots. This limit comes from the AMS bus addressing system.
+A single BridgeBox supports up to four AMS 1, AMS 2 Pro or BMCU units plus eight AMS HT units, for a total of 24 filament slots. This limit comes from the AMS bus addressing system.
 
 You can add another BridgeBox if you need more slots. AFC keeps the units and tool assignments separate.
+
+### Filament switch
+
+Put Bambu's filament switch on the bus and any lane can load into either of two extruders. AFC sets the switch for every load, finds its inlets and outlets by feeding a lane through it, and moves a lane to the other extruder when a print calls for it. The switch can be plugged in or taken out while Klipper runs.
+
+### BMCU
+
+A BMCU runs on BridgeBox like an AMS 1, on any BMCU firmware: it claims a bay, and its lanes and tool numbers come and go with it. AFC knows it from its firmware version, skips the tag read and spool measure it can't do, and learns its filament path from its odometer.
 
 ### AMS firmware updates
 
@@ -84,27 +92,27 @@ When BridgeBox first sees a unit on older firmware, it offers the newest version
 
 ## AMS model comparison
 
-All four models work with BridgeBox and AFC. The differences below come from each AMS model's hardware and filament path.
+All five work with BridgeBox and AFC. The differences below come from each unit's hardware and filament path.
 
-| Feature | AMS 1 | AMS 2 Pro | AMS HT | AMS Lite |
-|---|---|---|---|---|
-| Spool slots | 4 | 4 | 1 | 4 |
-| Connection | Stock buffer; shared bus | Stock buffer; shared bus | Stock buffer; shared bus | Direct cable; dedicated BridgeBox |
-| Multiple units | Up to 4 enclosed units total | Up to 4 enclosed units total | Up to 8 HT units | One Lite per BridgeBox |
-| Toolhead sensing | AMS buffer; printer sensors configured in AFC | AMS buffer; printer sensors configured in AFC | AMS buffer; printer sensors configured in AFC | Optional toolhead sensor; odometer can detect arrival |
-| Buffer / hub | Stock AMS buffer | Stock AMS buffer | Stock AMS buffer | No stock buffer; optional external buffer |
-| RFID tags | Material, color, temperatures, spool identity | Material, color, temperatures, spool identity | Material, color, temperatures, spool identity | Material, color, temperatures, UID and reel UUID |
-| Untagged spools | Supported; set lane details | Supported; set lane details | Supported; set lane details | Supported; set lane details |
-| Drying | No built-in heater | Built-in heater; up to 65 °C | Built-in heater; up to 85 °C | No built-in heater |
-| Temperature / humidity | Model-dependent reporting | Temperature and humidity reporting | Temperature and humidity reporting | No built-in humidity sensor |
-| Remaining filament | Estimate on supported tagged spools | Estimate on supported tagged spools | Estimate on supported tagged spools | Uses Spoolman or manually set weight |
-| Load / unload | Controlled through AFC | Controlled through AFC | Controlled through AFC | Controlled through AFC; parks filament clear of splitter |
-| Path management | AFC configuration and sensors | AFC configuration and sensors | AFC configuration and sensors | Learns path on first load via odometer |
-| Overfeed protection | AFC loading limits and sensor checks | AFC loading limits and sensor checks | AFC loading limits and sensor checks | Stops 250 mm past learned path |
-| Jam handling | AFC detects and handles failed loads | AFC detects and handles failed loads | AFC detects and handles failed loads | AMS Lite stall reporting and AFC handling |
-| Filament grip / clogs | Printer/AFC sensor configuration | Printer/AFC sensor configuration | Printer/AFC sensor configuration | Odometer checks movement and can trigger AFC pause |
-| Stuck spool | AMS errors handled by AFC | AMS errors handled by AFC | AMS errors handled by AFC | AMS Lite reports stuck/tangled spool |
-| Firmware updates | Bambu's firmware, from the printer or the display | Bambu's firmware, from the printer or the display | Bambu's firmware, from the printer or the display | Not through BridgeBox |
+| Feature | AMS 1 | AMS 2 Pro | AMS HT | AMS Lite | BMCU |
+|---|---|---|---|---|---|
+| Spool slots | 4 | 4 | 1 | 4 | 4 |
+| Connection | Stock buffer; shared bus | Stock buffer; shared bus | Stock buffer; shared bus | Direct cable; dedicated BridgeBox | Shared bus, like an AMS 1 |
+| Multiple units | Up to 4 enclosed units total | Up to 4 enclosed units total | Up to 8 HT units | One Lite per BridgeBox | Counts toward the 4 enclosed units |
+| Toolhead sensing | AMS buffer; printer sensors configured in AFC | AMS buffer; printer sensors configured in AFC | AMS buffer; printer sensors configured in AFC | Optional toolhead sensor; odometer can detect arrival | Printer sensors configured in AFC |
+| Buffer / hub | Stock AMS buffer | Stock AMS buffer | Stock AMS buffer | No stock buffer; optional external buffer | Its own buffer |
+| RFID tags | Material, color, temperatures, spool identity | Material, color, temperatures, spool identity | Material, color, temperatures, spool identity | Material, color, temperatures, UID and reel UUID | No tag reader |
+| Untagged spools | Supported; set lane details | Supported; set lane details | Supported; set lane details | Supported; set lane details | Supported; set lane details |
+| Drying | No built-in heater | Built-in heater; up to 65 °C | Built-in heater; up to 85 °C | No built-in heater | No built-in heater |
+| Temperature / humidity | Model-dependent reporting | Temperature and humidity reporting | Temperature and humidity reporting | No built-in humidity sensor | As its firmware reports |
+| Remaining filament | Estimate on supported tagged spools | Estimate on supported tagged spools | Estimate on supported tagged spools | Uses Spoolman or manually set weight | Uses Spoolman or manually set weight |
+| Load / unload | Controlled through AFC | Controlled through AFC | Controlled through AFC | Controlled through AFC; parks filament clear of splitter | Controlled through AFC; unload stops just short so the tip stays in the lane |
+| Path management | Learns path on first load | Learns path on first load | Learns path on first load | Learns path on first load via odometer | Learns path on first load via odometer |
+| Overfeed protection | AFC loading limits and sensor checks | AFC loading limits and sensor checks | AFC loading limits and sensor checks | Stops 250 mm past learned path | AFC loading limits and sensor checks |
+| Jam handling | AFC detects and handles failed loads | AFC detects and handles failed loads | AFC detects and handles failed loads | AMS Lite stall reporting and AFC handling | AFC detects and handles failed loads |
+| Filament grip / clogs | Printer/AFC sensor configuration | Printer/AFC sensor configuration | Printer/AFC sensor configuration | Odometer checks movement and can trigger AFC pause | Presses into the extruder gears before they turn |
+| Stuck spool | AMS errors handled by AFC | AMS errors handled by AFC | AMS errors handled by AFC | AMS Lite reports stuck/tangled spool | Handled by AFC |
+| Firmware updates | Bambu's firmware, from the printer or the display | Bambu's firmware, from the printer or the display | Bambu's firmware, from the printer or the display | Not through BridgeBox | Not through BridgeBox |
 
 ## AMS Lite support
 
@@ -163,8 +171,8 @@ Nothing else can share its bus, so boxed units and HTs go on a second BridgeBox.
 
 | | |
 |---|---|
-| **Works with** | Bambu Lab AMS 1 · AMS 2 Pro · AMS HT · AMS Lite, all stock and unmodified |
-| **How many** | 4 boxed units + 8 HT per BridgeBox, 24 bays (Bambu's limit, not ours), or one AMS Lite on its own. A printer can run more than one BridgeBox |
+| **Works with** | Bambu Lab AMS 1 · AMS 2 Pro · AMS HT · AMS Lite, all stock and unmodified; BMCU; Bambu Lab's filament switch |
+| **How many** | 4 boxed units (AMS 1, AMS 2 Pro or BMCU) + 8 HT per BridgeBox, 24 bays (Bambu's limit, not ours), or one AMS Lite on its own. A printer can run more than one BridgeBox |
 | **Connects at** | The filament buffer's 4-pin socket, the printer's own plug. On an AMS Lite, its cable in the A1's place |
 | **Bus** | RS-485, half-duplex, 1,228,800 baud |
 | **Link to the printer** | USB or WiFi, plain text. Found by itself on USB; WiFi set up from its own hotspot, with no key to type. The host never touches the bus |
@@ -189,16 +197,20 @@ Every bay tile shows the filament, how full the spool is, its print temperatures
 
 **Heater control on the units that have one.** An AMS 2 Pro, an AMS HT, an Anycubic ACE and an ACE 2 each get a Dryer Menu on their card: pick a temperature and a time, start or stop a cycle, and the card shows it drying and at what temperature. It sends the same commands as AFC's own dryer page and offers only what each unit accepts: up to 65 °C on an AMS 2 Pro, 85 °C on an HT, the ACE's configured ceiling, and spool rotation where the AMS supports it. Units without a heater show their temperature and humidity only.
 
+**Every printer you run.** The printer button in the top bar names the printer on screen, the way Mainsail or Fluidd name it, and opens a list of every printer the panel has logged into, up to eight, each with its state and print progress. Tap one and the panel switches to it on the spot, on the same WiFi. Add printer asks for a new one's address, and a swipe left on a saved printer deletes it. Settings has Change WiFi, which keeps the saved printers, beside Log out.
+
+**The filament switch.** A unit on a filament switch carries a chip naming the extruders it feeds, each bay says which one its lane loads to, and Load on a lane that can go either way asks which extruder to use.
+
 **AMS firmware from the panel.** Settings > Flash AMS lists each AMS unit with the firmware it runs and whether Bambu has a newer one. Pick a unit and a version, confirm, and the printer's AMS updater writes it while Klipper keeps running. The panel's own update page has the same on its AMS card.
 
 The touchscreen connects over Wi-Fi and doesn't control the filament bus directly. Disconnecting the display won't interrupt a print.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/panel-dark-159.webp">
-  <img alt="Five screens from the BridgeBox touchscreen. First, the home screen: a status bar with the BridgeBox name, the bridge firmware version, Online, a Unit button reading AMS 1, a settings cog and Log out, and below it one AMS 2 Pro card with humidity, chamber temperature, status, a buffer gauge and a Dryer Menu button, beside four bay tiles. Each tile shows its tool number and lane, a ring in the spool's color showing how full it is, the filament, weight, temperatures, a Spool ID button, a T# / Runout button and a Scan Tag button; the third is marked In tool. Second, the Units list with All AFC units ticked: an AMS 2 Pro, an AMS HT, a Box Turtle, an ACE 2 drying at 50 C and an OpenAMS, each row with a chip per lane in its spool color. Third, the AMS HT card: one lane of PA6-CF and its dryer controls beside it, temperatures from 50 to 85 C and times from 2 to 12 hours, with Start and Stop. Fourth, the popup a tapped spool opens, with Load, Unload, Eject and Reset lane. Fifth, the Flash AMS list from Settings: three units, each with its model and firmware, the first marked 05.00.22.22 is out." src="assets/readme/panel-light-159.webp" width="520">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/panel-dark-166.webp">
+  <img alt="Seven screens from the BridgeBox touchscreen. First, the home screen: a status bar with the BridgeBox name, the bridge firmware version, Online, a Unit button reading AMS 1, a settings cog and a printer button reading Voron Trident, and below it one AMS 2 Pro card with humidity, chamber temperature, status, a buffer gauge and a Dryer Menu button, beside four bay tiles. Each tile shows its tool number and lane, a ring in the spool's color showing how full it is, the filament, weight, temperatures, a Spool ID button, a T# / Runout button and a Scan Tag button; the third is marked In tool. Second, the Units list with All AFC units ticked: an AMS 2 Pro, an AMS HT, a Box Turtle, an ACE 2 drying at 50 C and an OpenAMS, each row with a chip per lane in its spool color. Third, the AMS HT card: one lane of PA6-CF and its dryer controls beside it, temperatures from 50 to 85 C and times from 2 to 12 hours, with Start and Stop. Fourth, the popup a tapped spool opens, with Load, Unload, Eject and Reset lane. Fifth, the Printers list: four saved printers with their addresses, the one on screen marked Showing, one printing at 42 percent, one paused at 77 percent and one offline, with Add printer at the top. Sixth, Load through the filament switch: E0, the extruder the lane is set to, or E1, which moves the lane to it. Seventh, the Flash AMS list from Settings: two units, each with its model and firmware, the first marked 05.00.22.22 is out." src="assets/readme/panel-light-166.webp" width="520">
 </picture>
 
-<sub>The panel's own screens, rendered from its firmware. One unit fills the screen at a time; the Unit button opens a list of every unit on the bridge, and with All AFC units ticked, every other AFC unit on the printer too, like the ACE 2. Units with a heater show their dryer controls, as on the AMS HT. Tap a spool for Load, Unload, Eject and Reset lane. Settings > Flash AMS shows each AMS unit's firmware and offers Bambu's newer one.</sub>
+<sub>The panel's own screens, rendered from its firmware. One unit fills the screen at a time; the Unit button opens a list of every unit on the bridge, and with All AFC units ticked, every other AFC unit on the printer too, like the ACE 2. Units with a heater show their dryer controls, as on the AMS HT. Tap a spool for Load, Unload, Eject and Reset lane. The printer button switches between printers, Load through a filament switch asks for the extruder, and Settings > Flash AMS shows each AMS unit's firmware and offers Bambu's newer one.</sub>
 
 ## Development status
 

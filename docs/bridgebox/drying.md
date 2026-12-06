@@ -51,7 +51,7 @@ and which units it found.
 it in a model or bay section to cap only those units:
 
 ```ini
-[AFC_BridgeBox chain1]
+[AFC_BridgeBox Chain_1]
 dry_max_temp: 60
 ```
 

@@ -1,6 +1,7 @@
 # Configuration
 
-Everything a BridgeBox needs is in one section, `[AFC_BridgeBox <chain>]`, in `AFC/AFC_BridgeBox.cfg`. At startup it
+Everything a BridgeBox needs is in one section, `[AFC_BridgeBox <chain>]`, in `AFC/AFC_BridgeBox_1.cfg` (the second
+chain's in `AFC/AFC_BridgeBox_2.cfg`, and so on). At startup it
 builds an `[AFC_BambuAMS]` unit, its `[AFC_lane]` and `[AFC_hub]` sections, a temperature and humidity sensor for each
 recorded unit, and one `[AFC_buffer]` for the chain.
 
@@ -12,7 +13,7 @@ recorded unit, and one `[AFC_buffer]` for the chain.
 ## A basic configuration
 
 ```ini
-[AFC_BridgeBox chain1]
+[AFC_BridgeBox Chain_1]
 serial_port: auto
 extruder: extruder
 pool_ams: 4
@@ -40,6 +41,11 @@ The `[AFC_extruder]` this chain feeds. One chain feeds one extruder. Each AMS fe
     [AFC_extruder extruder]
     pin_tool_start: buffer
     ```
+
+!!! note "Snapmaker U1"
+
+    On a U1, the chain turns off the U1's own automatic loading (`FEED_AUTO ... AUTO=0`) on every head its lanes feed,
+    so the head doesn't try to load filament the AMS is already loading.
 
 ## Chain options
 
@@ -73,7 +79,7 @@ The `[AFC_extruder]` this chain feeds. One chain feeds one extruder. Each AMS fe
 Any `[AFC_BambuAMS]` option set in the chain section applies to every unit the chain builds. A few you may want:
 
 ```ini
-[AFC_BridgeBox chain1]
+[AFC_BridgeBox Chain_1]
 # Create a Spoolman spool for a tag Spoolman does not know yet.
 auto_spoolman_create: True
 # On a jam mid-print, unload, reload the same spool and resume.
@@ -87,7 +93,11 @@ auto_error_recovery_limit: 1
 | `auto_error_recovery` | `True` | On a jam mid-print, unload, reload the same spool and resume the print. `False` leaves the print paused. |
 | `auto_error_recovery_limit` | `1` | How many resumes in a row it may make by itself before it leaves the print paused. `0` recovers the filament but never resumes. |
 | `measure_on_insert` | `True` | Measure how much filament a tagged spool holds when it is inserted. See [Spools, RFID and Spoolman](spools.md). |
+| `auto_scan` | `True` | Ask the unit to read a spool's tag as soon as it goes in. |
 | `sync_measured_to_spoolman` | `True` | Write the remaining weight the AMS measures back to Spoolman. |
+
+On a [BMCU](bmcu.md), `measure_on_insert` and `auto_scan` start off, since it neither measures a spool nor reads
+its tag. Setting either in a section turns it back on.
 
 !!! warning
 
@@ -136,12 +146,12 @@ Spoolman side: matching each spool by its tag and writing the remaining weight b
 Add another section below the first, with its own `serial_port` and `extruder`:
 
 ```ini
-[AFC_BridgeBox chain2]
+[AFC_BridgeBox Chain_2]
 serial_port: auto
 extruder: extruder1
 ```
 
-With `serial_port: auto`, it takes the BridgeBox no other chain uses. Its units are named `Bambu_AMS_chain2_1` and
+With `serial_port: auto`, it takes the BridgeBox no other chain uses. Its units are named `Bambu_AMS_Chain_2_1` and
 so on by themselves. Leave `ams_names` and `ht_names` out of it, or give it names of its own. The installer's
 additional unit menu writes this section for you.
 

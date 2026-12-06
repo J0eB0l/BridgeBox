@@ -10,12 +10,15 @@ BridgeBox is on.
 
 ### What you need
 
-Two files, which always travel together. Both are in `firmwares/BridgeBox/` in the AFC-Klipper-Add-On folder:
+Two files, which always travel together. Which two depends on the chip on your BridgeBox board; `AFC_BAMBU_UIDS`
+names it. All four are in `firmwares/BridgeBox/` in the AFC-Klipper-Add-On folder:
 
-| Image | Manifest |
-|-------|----------|
-| `signed_s3.bin` | `signed_s3.bin.manifest.json` |
+| BridgeBox | Image | Manifest |
+|-----------|-------|----------|
+| ESP32-S3 | `signed_s3.bin` | `signed_s3.bin.manifest.json` |
+| ESP32-C3 | `signed_c3.bin` | `signed_c3.bin.manifest.json` |
 
+AFC reads the chip from the image and refuses one made for the other board before anything is sent.
 The BridgeBox runs only signed images, and the manifest is the signature. Without it, the BridgeBox refuses the update.
 
 `firmwares/BridgeBox/bridgebox_flash.cfg` adds three short commands for the update. Upload it to your config folder and
@@ -27,11 +30,14 @@ add `[include bridgebox_flash.cfg]` to `printer.cfg`, then `RESTART`:
 | `BRIDGEBOX_FLASH MODE=go` | Update: write the image and reboot. |
 | `BRIDGEBOX_FLASH_ABORT` | Clear a stuck transfer. |
 
+`BRIDGEBOX_FLASH` picks `signed_s3.bin` or `signed_c3.bin` by the chip the BridgeBox reports. `BOARD=s3` or `BOARD=c3`
+picks one by hand, and `FILE=` picks any other file.
+
 ### Steps
 
 1. **Make sure the printer is idle.** The update refuses to run during a print.
-2. **Note the current version** with `AFC_BAMBU_UIDS`. The firmware line reads something like `AFC-2.90`.
-3. **Upload both files** to the top level of your Klipper config folder, next to `printer.cfg`.
+2. **Note the current version** with `AFC_BAMBU_UIDS`. The firmware line reads something like `AFC-3.05`.
+3. **Upload both files** for your board to the top level of your Klipper config folder, next to `printer.cfg`.
 4. **Dry run.** This transfers and checks the image, then discards it. The BridgeBox keeps running what it had.
 
     === "With bridgebox_flash.cfg"
@@ -42,6 +48,8 @@ add `[include bridgebox_flash.cfg]` to `printer.cfg`, then `RESTART`:
         ```
         AFC_BAMBU_FLASH UNIT=Bambu_AMS_1 FILE=signed_s3.bin APPLY=0
         ```
+
+        `signed_c3.bin` on a C3 BridgeBox.
 
     `UNIT=` can be any unit on that BridgeBox; it picks the BridgeBox, not the AMS. Look for
     `signed manifest vNNN accepted` and `the image transferred and verified, and was then discarded`.
@@ -56,6 +64,8 @@ add `[include bridgebox_flash.cfg]` to `printer.cfg`, then `RESTART`:
         ```
         AFC_BAMBU_FLASH UNIT=Bambu_AMS_1 FILE=signed_s3.bin
         ```
+
+        `signed_c3.bin` on a C3 BridgeBox.
 
     The BridgeBox writes its own flash and reboots. The link drops for about ten seconds and the AMS units go offline,
     then come back by themselves. The last message is usually

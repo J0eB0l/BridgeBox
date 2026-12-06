@@ -84,9 +84,20 @@ tells you straight away whether the problem is between Klipper and the BridgeBox
 
 ??? Answer
 
-    The old printer is still reaching for it at its old address. On the old printer, set the chain to
+    The old printer is still reaching for it at its old address, or the BridgeBox still has the old printer's link key
+    and turns the new one away; the console says so. On the old printer, set the chain to
     `connection: usb` or remove its section. Then plug the BridgeBox into the new printer over USB, which gives it the
     new printer's key, or run `AFC_BRIDGEBOX_RESET_WIFI` on the old printer before you move it, and set it up again. See [Moving to another printer](connection.md#moving-to-another-printer-or-network).
+
+!!! Question
+
+    The lanes of a chain with a filament switch won't load.
+
+??? Answer
+
+    A chain's lanes don't load until its switch is set up, and, with `pool_switch`, while a switch that was in use has
+    stopped answering. Run `AFC_BRIDGEBOX_SWITCH_SETUP`, or check the switch's cable. If you took the switch out, pick
+    **It is out** on the prompt or run `AFC_BRIDGEBOX_SWITCH_REMOVE`. See [Filament Switch](filament-switch.md).
 
 !!! Question
 
