@@ -1,8 +1,13 @@
 # Filament Switch
 
-Bambu Lab's filament switch has two inlets and two outlets. Each inlet takes the units plumbed into it and each outlet
-feeds one extruder, so any lane of those units can be loaded into either extruder. On a BridgeBox chain, AFC sets the
-switch for every load and moves lanes between the two extruders as a print needs them.
+Bambu Lab's filament switch, the Filament Track Switch, has two inlets and two outlets. Each inlet takes the units
+plumbed into it and each outlet feeds one extruder, so any lane of those units can be loaded into either extruder. On a
+BridgeBox chain, AFC sets the switch for every load and moves lanes between the two extruders as a print needs them.
+
+<figure markdown="span">
+  ![The filament switch: inlets IN-A and IN-B at one end, outlets OUT-A and OUT-B stacked at the other](../assets/images/bridgebox/filament-switch-2026-12-light.webp){ width="640" loading=lazy }
+  ![The filament switch: inlets IN-A and IN-B at one end, outlets OUT-A and OUT-B stacked at the other](../assets/images/bridgebox/filament-switch-2026-12-dark.webp){ width="640" loading=lazy }
+</figure>
 
 ## How it is plumbed
 
