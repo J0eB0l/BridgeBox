@@ -4,13 +4,6 @@ Bambu Lab's filament switch has two inlets and two outlets. Each inlet takes the
 feeds one extruder, so any lane of those units can be loaded into either extruder. On a BridgeBox chain, AFC sets the
 switch for every load and moves lanes between the two extruders as a print needs them.
 
-!!! warning "BridgeBox-Switch branch"
-
-    Filament switch support is on the `BridgeBox-Switch` branch of
-    [J0eB0l/AFC-Klipper-Add-On](https://github.com/J0eB0l/AFC-Klipper-Add-On/tree/BridgeBox-Switch). It carries
-    everything on `BridgeBox` plus the switch. Install from it as in [Installation](installation.md), with
-    `-b BridgeBox-Switch` in place of `-b BridgeBox`.
-
 ## How it is plumbed
 
 - The switch goes on the BridgeBox's bus with the units.

@@ -108,9 +108,8 @@ one can be changed later in the chain's file: `AFC/AFC_BridgeBox_1.cfg` for `Cha
 #### `Filament switch`
 
 === "Description"
-    On the `BridgeBox-Switch` branch only. **Yes** if this chain has, or will have, a filament switch on its bus. The
-    switch is then set up from a prompt as soon as it answers, and can be plugged in or taken out later with no
-    restart.
+    **Yes** if this chain has, or will have, a filament switch on its bus. The switch is then set up from a prompt as
+    soon as it answers, and can be plugged in or taken out later with no restart.
 === "Configuration"
     Sets `pool_switch: 1`. See [Filament Switch](filament-switch.md).
 
