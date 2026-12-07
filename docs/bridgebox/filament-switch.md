@@ -64,6 +64,11 @@ AFC_BRIDGEBOX_SWITCH_ASSIGN TOOL=T4 EXTRUDER=extruder1 UNLOAD=1
 the print goes on from the lane's own extruder. OrcaSlicer's AFC build writes these lines for a lane it slices onto
 the other toolhead.
 
+A line can also come partway through a print, to move a lane for the layers after it. With `UNLOAD=1`, a lane loaded
+in a toolhead is unloaded first, and the toolhead goes back to where the print had it. When an assign in a print is
+refused, for example because the switch is out or a unit's inlet is not known yet, the print pauses and can be resumed
+once that is fixed.
+
 On the [BridgeBox display](display.md), a unit on the switch shows a **SWITCH** chip with the extruders its outlets
 feed, each bay says which extruder it loads to, and **Load** on a lane that can go either way asks which extruder to
 use.
