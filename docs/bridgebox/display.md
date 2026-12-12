@@ -7,9 +7,9 @@ weight and state, each unit's temperature and humidity, and the dryer controls o
 board under another name, so one left over from a Bambu printer works too.
 
 <figure markdown="span">
-  ![BridgeBox display screens](../assets/images/bridgebox/panel-light-166.webp#only-light){ width="520" loading=lazy }
-  ![BridgeBox display screens](../assets/images/bridgebox/panel-dark-166.webp#only-dark){ width="520" loading=lazy }
-  <figcaption>The home screen, the unit list with All AFC units ticked, an AMS HT card with its dryer controls, and the popup a tapped spool opens.</figcaption>
+  ![BridgeBox display screens](../assets/images/bridgebox/panel-light-169.webp#only-light){ width="520" loading=lazy }
+  ![BridgeBox display screens](../assets/images/bridgebox/panel-dark-169.webp#only-dark){ width="520" loading=lazy }
+  <figcaption>The home screen, the unit list with All AFC units ticked, an AMS HT card drying, and the popup a tapped spool opens.</figcaption>
 </figure>
 
 !!! note
@@ -27,8 +27,8 @@ board under another name, so one left over from a Bambu printer works too.
 - **All AFC units.** Tick **All AFC units** in the unit list and the printer's other AFC units join it: BoxTurtle,
   NightOwl, QuattroBox, EMU, HTLF, ViViD, ACE, ACE 2, OpenAMS and a toolchanger's tools. Each gets the same card, with
   its buffer when it has one.
-- **Dryer Menu.** An AMS 2 Pro, AMS HT, ACE or ACE 2 card has a Dryer Menu: pick a temperature and time, then start or
-  stop a cycle. It only offers what each unit accepts.
+- **Dryer Menu.** An AMS 2 Pro, AMS HT, ACE or ACE 2 card has a Dryer Menu that works like OrcaSlicer's: pick the
+  filament type and it sets the temperature and time, checks the spools and starts the cycle: see [Drying](#drying).
 - **Printers.** The printer button at the right of the top bar names the printer on screen and switches between
   every printer the panel has logged into: see [Printers](#printers).
 - **Filament switch.** A unit on a filament switch shows the extruders it feeds, and Load asks which one: see
@@ -99,6 +99,53 @@ The panel walks through this on its first start:
 4. **API key:** usually blank.
 
 It saves, restarts and connects. The units appear by themselves once the printer reports them.
+
+## Drying
+
+A unit with a heater has a **Dryer Menu**: an AMS 2 Pro, an AMS HT, an ACE or an ACE 2. On an AMS HT it sits on the
+card, under a ring with the dryer's state. The menu is laid out and works like OrcaSlicer's AMS drying window.
+
+=== "Settings"
+
+    ![The Dryer Menu of an AMS 2 Pro: the unit idle at 18 percent humidity on the left, and on the right twelve filament types with PETG picked, 65 C and 12 h, the PETG preset line, Stop and Next](../assets/images/bridgebox/display-dry-settings-169.webp){ width="520" loading=lazy }
+
+    Pick the filament type and the temperature and time come from OrcaSlicer's drying table for that unit: the
+    values Bambu's filament profiles give an AMS 2 Pro and an AMS HT, and their lower values while the unit feeds a
+    print. The minus and plus buttons change either one, from 45 °C up to the unit's ceiling (65 °C on an AMS 2 Pro,
+    85 °C on an AMS HT) and from 1 to 24 h. An ACE takes 40 °C up and 1 to 12 h. The menu opens on the coolest
+    setting among the spools in the unit, and a filament type it doesn't know counts as PLA. **Stop** ends a running
+    cycle.
+
+=== "Spool check"
+
+    ![The spool check: two PLA spools marked with an exclamation mark, PETG and ABS ticked, the rotate switch, and Start drying off](../assets/images/bridgebox/display-dry-check-169.webp){ width="520" loading=lazy }
+
+    **Next** checks the spools. Each one whose heat distortion temperature is below the setting gets an exclamation
+    mark, and **Start drying** stays off until those spools are taken out. On an ACE the marks are only advice.
+    **Rotate spool when drying** is here too, on units that can turn their spools; it is off while a lane is loaded to
+    the hub or the toolhead.
+
+=== "Start"
+
+    ![Starting: Checking filament location, with a progress bar](../assets/images/bridgebox/display-dry-start-169.webp){ width="520" loading=lazy }
+
+    **Start drying** sends `AFC_BAMBU_HEATER_START` (`AFC_ACE_DRY` on an ACE) and shows OrcaSlicer's start steps until
+    the unit reports that it is drying, or why it refused.
+
+=== "Drying"
+
+    ![An AMS HT card drying: the ring at 85 C target, Drying, humidity 6 percent, temperature 85 C, 7h 12m left, and the Dryer Menu button](../assets/images/bridgebox/display-dry-card-169.webp){ width="520" loading=lazy }
+
+    While a unit dries, its ring shows the target temperature and fills as the cycle runs, with the humidity, the
+    temperature and the time left. Without a cycle it shows the humidity.
+
+=== "Can't dry"
+
+    ![Unable to dry right now, due to filament in AMS outlet, with an Unload button](../assets/images/bridgebox/display-dry-unload-169.webp){ width="520" loading=lazy }
+
+    A unit that can't dry says why: it isn't connected, another unit is already drying on the BridgeBox's supply (see
+    [Power for drying](drying.md#power-for-drying)), or an AMS HT has its filament in the toolhead. That one gets
+    **Unload** when nothing is printing.
 
 ## Printers
 

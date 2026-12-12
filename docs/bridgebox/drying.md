@@ -24,6 +24,12 @@ itself, AMS 2 Pro, AMS HT and ACE alike, each capped at its own ceiling.
 The same address works on its own in any browser or on a phone. `AFC_DRYER_STATUS` prints where the panel is served
 and which units it found.
 
+## On the touchscreen
+
+The [BridgeBox display](display.md#drying) has a Dryer Menu on every heated unit's card. Pick the filament type and it
+sets the temperature and time from OrcaSlicer's drying table, checks the spools in the unit, and starts the cycle with
+the same command as below.
+
 ## From the console
 
 === "Start"
