@@ -42,8 +42,10 @@ picks one by hand, and `FILE=` picks any other file.
 
     === "With bridgebox_flash.cfg"
         ```
-        BRIDGEBOX_FLASH UNIT=Bambu_AMS_1
+        BRIDGEBOX_FLASH
         ```
+
+        With more than one BridgeBox, add `UNIT=` with a unit on the one to update.
     === "Without it"
         ```
         AFC_BAMBU_FLASH UNIT=Bambu_AMS_1 FILE=signed_s3.bin APPLY=0
@@ -51,14 +53,14 @@ picks one by hand, and `FILE=` picks any other file.
 
         `signed_c3.bin` on a C3 BridgeBox.
 
-    `UNIT=` can be any unit on that BridgeBox; it picks the BridgeBox, not the AMS. Look for
+    `UNIT=` picks the BridgeBox, not the AMS: any unit on that BridgeBox will do. Look for
     `signed manifest vNNN accepted` and `the image transferred and verified, and was then discarded`.
 
 5. **Apply.**
 
     === "With bridgebox_flash.cfg"
         ```
-        BRIDGEBOX_FLASH UNIT=Bambu_AMS_1 MODE=go
+        BRIDGEBOX_FLASH MODE=go
         ```
     === "Without it"
         ```
@@ -69,14 +71,10 @@ picks one by hand, and `FILE=` picks any other file.
 
     The BridgeBox writes its own flash and reboots. The link drops for about ten seconds and the AMS units go offline,
     then come back by themselves. The last message is usually
-    `apply sent; the bridge stopped answering without confirming`. That is normal: the BridgeBox reboots before its
+    `apply sent; the BridgeBox stopped answering without confirming`. That is normal: the BridgeBox reboots before its
     reply gets out.
 
 6. **Confirm** with `AFC_BAMBU_UIDS` once the units are back. The firmware line should show the new version.
-
-!!! tip
-
-    Always pass `FILE=` to `AFC_BAMBU_FLASH`. Without it the command looks for a different file name.
 
 ### What can go wrong
 
@@ -86,9 +84,9 @@ one keeps running until the new one has been checked.
 
 | Message | Meaning |
 |---------|---------|
-| `the bridge rejected the manifest` | The signature does not match, or the image is older than what the BridgeBox runs. It will not go backwards. Nothing changed. |
-| `the bridge refused the image` | The BridgeBox turned it down before writing anything. The message says why. |
-| `no .manifest.json beside the image` | Upload the manifest next to the image, with its name unchanged. |
+| `is not beside the image` | Upload the manifest next to the image, with its name unchanged. |
+| `the BridgeBox rejected the manifest` | The manifest did not arrive whole. Download both files again and upload them once more. |
+| `the BridgeBox refused the image` | The signature does not match, or the image is older than what the BridgeBox runs. It will not go backwards. Nothing changed; the message says which. |
 | `the link died mid-transfer` / `the image did not verify` | The transfer was interrupted. Nothing changed; run it again. |
 | `busy: a transfer is already running` | Clear it with `BRIDGEBOX_FLASH_ABORT`, then run it again. |
 | The version did not change | The apply did not take. Run step 5 again. |

@@ -5,7 +5,7 @@ tells you straight away whether the problem is between Klipper and the BridgeBox
 
 !!! Question
 
-    `AFC_BAMBU_UIDS` says the bridge is not connected.
+    `AFC_BAMBU_UIDS` says the BridgeBox is not connected.
 
 ??? Answer
 
@@ -46,9 +46,10 @@ tells you straight away whether the problem is between Klipper and the BridgeBox
 
 ??? Answer
 
-    Each AMS feeds until the extruder's toolhead sensor sees filament. Check that the `[AFC_extruder]` the chain feeds
-    has a working `pin_tool_start`, or `pin_tool_start: buffer` with the chain's `buffer_type` left at `bambu`. See
-    [Extruder](configuration.md#extruder).
+    Each AMS feeds until the extruder's toolhead sensor sees filament. A boxed AMS or AMS HT that has fed more than any
+    tube is long stops, and AFC reels its filament back. Check that the tube from the AMS to the toolhead is connected,
+    and that the `[AFC_extruder]` the chain feeds has a working `pin_tool_start`, or `pin_tool_start: buffer` with the
+    chain's `buffer_type` left at `bambu`. See [Extruder](configuration.md#extruder).
 
 !!! Question
 

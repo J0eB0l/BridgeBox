@@ -53,8 +53,8 @@ an AMS reports only the first color. AFC fills in every color and the direction 
 in Spoolman:
 
 - **Bambu spools.** AFC carries Bambu's list of its multi-color filaments and finds the spool by the color code on its
-  tag. It works with no Spoolman and no internet. From an AMS bay it uses the code the bridge passes along (bridge
-  firmware AFC-3.06 and newer), or else the tag's material and first color.
+  tag. It works with no Spoolman and no internet. From an AMS bay it uses the code the BridgeBox passes along
+  (firmware AFC-3.06 and newer), or else the tag's material and first color.
 - **Other brands.** AFC searches Spoolman's own copy of SpoolmanDB (Spoolman 0.26 or newer) for the brand's filaments of
   that material, and takes the direction of the one that holds every color on the tag. Spoolman keeps that copy on
   disk, so it still answers when the printer is offline. If Spoolman has none yet, AFC tries again 10 minutes later.
@@ -95,10 +95,13 @@ web interface.
 
 ## Re-reading a tag
 
-To read a tag again on a spool that is already seated:
+To read a tag again on a spool that is already seated, or every tag in a unit:
 
 ```
 AFC_BAMBU_SCAN LANE=lane2
+AFC_BAMBU_SCAN UNIT=Bambu_AMS_1
 ```
+
+A scan the unit can't run yet waits for its turn.
 
 [Next step: Drying](drying.md){ .md-button }

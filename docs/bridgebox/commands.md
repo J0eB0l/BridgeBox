@@ -26,8 +26,8 @@ command prints its usage when run without arguments.
 
 ### AFC_BAMBU_UIDS
 
-Lists the units on the bus, read straight off the wire, and the BridgeBox firmware version. Add `CHAIN=<chain>` for
-any chain but the first.
+Lists the units on the bus, read straight off the wire, and the BridgeBox's chip and firmware version. Add
+`CHAIN=<chain>` for any chain but the first.
 
 ```
 AFC_BAMBU_UIDS
@@ -107,8 +107,8 @@ AFC_BRIDGEBOX_PACK
 
 !!! note
 
-    FORGET, UNASSIGN, ASSIGN and REPLACE refuse a bay with a lane loaded to the toolhead. Unload it first, or add
-    `FORCE=1` if the filament is already out.
+    FORGET, UNASSIGN, ASSIGN and REPLACE refuse to take a unit off its bay during a print, or with a lane loaded to the
+    toolhead. Unload it first, or add `FORCE=1` if the filament is already out.
 
 -----
 
@@ -138,10 +138,11 @@ AFC_BRIDGEBOX_FORGET_BOARD
 
 ### AFC_BAMBU_SCAN
 
-Reads a lane's tag again, on a spool that is already seated.
+Reads a lane's tag again, on a spool that is already seated. `UNIT=` reads every bay of a unit, one after the other.
 
 ```
 AFC_BAMBU_SCAN LANE=lane2
+AFC_BAMBU_SCAN UNIT=Bambu_AMS_1
 ```
 
 ### AFC_BAMBU_CAPSCAN
@@ -160,8 +161,8 @@ See [Drying](drying.md).
 
 ### AFC_BAMBU_HEATER_START
 
-Starts drying on an AMS 2 Pro or AMS HT. `TEMP` is in °C and is capped at the unit's ceiling, `TIME` is in minutes and
-`ROTATE=1` turns the spools while drying.
+Starts drying on an AMS 2 Pro or AMS HT. `TEMP` is in °C and is capped at the unit's ceiling, `TIME` is in minutes, up
+to 1440 (24 hours), and `ROTATE=1` turns the spools while drying.
 
 ```
 AFC_BAMBU_HEATER_START UNIT=Bambu_AMS_HT_1 TEMP=65 TIME=480 ROTATE=0

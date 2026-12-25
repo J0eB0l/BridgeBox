@@ -38,8 +38,8 @@ the same command as below.
     AFC_BAMBU_HEATER_START UNIT=Bambu_AMS_HT_1 TEMP=65 TIME=480
     ```
 
-    `TEMP` is in °C and is capped at the unit's ceiling. `TIME` is in minutes. Add `ROTATE=1` to turn the spools while
-    drying, on units that support it.
+    `TEMP` is in °C and is capped at the unit's ceiling. `TIME` is in minutes, up to 1440 (24 hours). Add `ROTATE=1` to
+    turn the spools while drying, on units that support it.
 
 === "Stop"
 

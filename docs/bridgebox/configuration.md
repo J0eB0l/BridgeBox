@@ -57,8 +57,8 @@ The `[AFC_extruder]` this chain feeds. One chain feeds one extruder. Each AMS fe
 | `extruder` | `extruder` | The `[AFC_extruder]` this chain feeds. |
 | `pool_ams` | `4` | Four-lane AMS bays to build, at most 4. Set it to the most AMS you will run: raising it later moves every HT lane up. |
 | `pool_ht` | `8` | One-lane AMS HT bays to build. Keep it at 8 or below. |
-| `ams_names` | `Bambu_AMS_1` ... `Bambu_AMS_4` | Names of the AMS bays, lowest lanes first. Only four are used. |
-| `ht_names` | `Bambu_AMS_HT_1` ... `Bambu_AMS_HT_8` | Names of the AMS HT bays, lowest lanes first. |
+| `ams_names` | `Bambu_AMS_1` ... `Bambu_AMS_4` | Names of the AMS bays, lowest lanes first, with no spaces or colons. Only four are used. |
+| `ht_names` | `Bambu_AMS_HT_1` ... `Bambu_AMS_HT_8` | Names of the AMS HT bays, lowest lanes first, with no spaces or colons. |
 | `unit_prefix` | `Bambu_AMS` | Prefix of the default bay names. On a second chain it is `Bambu_AMS_<chain>`. |
 | `lane_base` | `0` | First Bambu lane number. `0` picks one past every other unit's lanes at the first start and saves it. |
 | `roster` | empty | A `model:uid` list of known units. Leave it unset and the chain records each unit it sees. |
@@ -67,7 +67,7 @@ The `[AFC_extruder]` this chain feeds. One chain feeds one extruder. Each AMS fe
 | `enroll_grace` | `15` | Seconds a unit must stay online before its bay is saved for it. |
 | `buffer_type` | `bambu` | `bambu` follows the AMS buffer's tension and also watches the AMS odometer, so the buffer can stand in for a toolhead sensor. `FPS_PSF` follows the tension only. |
 | `dry_max_temp` | `0` | Drying ceiling in °C for every heated unit. `0` uses each model's own (AMS 2 Pro 65, AMS HT 85). A higher value never raises it. |
-| `state_file` | this file | Where the chain keeps what it learns. |
+| `state_file` | this file | Where the chain keeps [what it learns](#saved-state). With the section in `printer.cfg`, the default is `AFC/AFC_BridgeBox_1.cfg`. |
 
 ??? note "Settle these before the first start"
 
@@ -159,7 +159,8 @@ additional unit menu writes this section for you.
 ## Saved state
 
 The chain saves what it learns (the units it has seen, their names, lanes, `T#` and measured path lengths) at the end
-of the file that holds its section, as lines starting with `#~#`. Klipper reads them as comments.
+of the file that holds its section, as lines starting with `#~#`. Klipper reads them as comments. A chain whose section
+is in `printer.cfg` saves them in `AFC/AFC_BridgeBox_1.cfg` instead.
 
 !!! warning
 

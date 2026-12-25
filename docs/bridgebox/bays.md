@@ -103,10 +103,10 @@ Use a unit's UID or its bay name. `AFC_BAMBU_UIDS` lists the UIDs on the bus. On
 BridgeBox, add `CHAIN=<name>` for any chain but the first, such as `AFC_BRIDGEBOX_BAYS CHAIN=Chain_2` (see
 [More than one BridgeBox](commands.md)).
 
-!!! note "A lane loaded to the toolhead"
+!!! note "In a print, or with a lane loaded to the toolhead"
 
-    FORGET, UNASSIGN, ASSIGN and REPLACE refuse a bay with a lane loaded to the toolhead. Unload the lane first. If
-    the filament is already out, `FORCE=1` clears AFC's record of it.
+    FORGET, UNASSIGN, ASSIGN and REPLACE refuse to take a unit off its bay during a print, or with a lane loaded to the
+    toolhead. Unload the lane first. If the filament is already out, `FORCE=1` clears AFC's record of it.
 
 ### No free bay
 
