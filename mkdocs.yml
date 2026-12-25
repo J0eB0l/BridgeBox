@@ -11,6 +11,7 @@ repo_url: https://github.com/J0eB0l/BridgeBox
 edit_uri: 'blob/main/docs/'
 repo_name: J0eB0l/BridgeBox
 use_directory_urls: False
+copyright: "BridgeBox is an independent product. It is not made by, affiliated with or endorsed by Bambu Lab. Bambu Lab's product names are used only to say which units it works with."
 
 nav:
   - Home: index.md

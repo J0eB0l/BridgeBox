@@ -232,3 +232,5 @@ BridgeBox units are produced and distributed exclusively by
 ---
 
 **BridgeBox** — use your Bambu AMS with Klipper. Available soon.
+
+BridgeBox is an independent product. It is not made by, affiliated with or endorsed by Bambu Lab. Bambu Lab's product names are used only to say which units it works with.
