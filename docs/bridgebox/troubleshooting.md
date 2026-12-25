@@ -52,6 +52,15 @@ tells you straight away whether the problem is between Klipper and the BridgeBox
 
 !!! Question
 
+    A BMCU lane won't load or unload.
+
+??? Answer
+
+    AFC's message says what the BMCU saw. See
+    [When a lane won't load or unload](bmcu.md#when-a-lane-wont-load-or-unload) on the BMCU page.
+
+!!! Question
+
     A spool's tag doesn't read.
 
 ??? Answer

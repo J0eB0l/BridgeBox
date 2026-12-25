@@ -27,6 +27,8 @@ The documentation is organized into several sections, each covering a specific p
 - [**Spools, RFID and Spoolman**](bridgebox/spools.md): Bambu tags, spool measuring and Spoolman linking.
 - [**Drying**](bridgebox/drying.md): Running the AMS 2 Pro and AMS HT dryers from Klipper.
 - [**AMS Lite**](bridgebox/ams-lite.md): How the AMS Lite differs from the boxed units.
+- [**BMCU**](bridgebox/bmcu.md): Connecting a BMCU, how it loads and unloads, and AFC's firmware for it.
+- [**Filament Switch**](bridgebox/filament-switch.md): Loading any lane into either of two extruders.
 - [**Firmware Updates**](bridgebox/firmware.md): Updating the BridgeBox and the AMS units themselves.
 - [**Touchscreen Display**](bridgebox/display.md): The optional BridgeBox display.
 - [**Klipper Commands**](bridgebox/commands.md): Every BridgeBox and Bambu AMS command.

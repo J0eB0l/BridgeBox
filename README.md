@@ -81,7 +81,7 @@ Put Bambu's filament switch on the bus and any lane can load into either of two 
 
 ### BMCU
 
-A BMCU runs on BridgeBox like an AMS 1, on any BMCU firmware: it claims a bay, and its lanes and tool numbers come and go with it. AFC knows it from its firmware version, skips the tag read and spool measure it can't do, and learns its filament path from its odometer.
+A BMCU runs beside Bambu's own units or by itself, on any BMCU firmware. It claims a bay, and its lanes and tool numbers come and go with it. AFC comes with BMCU firmware of its own that can hold each lane right at your splitter. The [BMCU section](#bmcu-support) has the rest.
 
 ### AMS firmware updates
 
@@ -99,20 +99,20 @@ All five work with BridgeBox and AFC. The differences below come from each unit'
 | Spool slots | 4 | 4 | 1 | 4 | 4 |
 | Connection | Stock buffer; shared bus | Stock buffer; shared bus | Stock buffer; shared bus | Direct cable; dedicated BridgeBox | Shared bus, like an AMS 1 |
 | Multiple units | Up to 4 enclosed units total | Up to 4 enclosed units total | Up to 8 HT units | One Lite per BridgeBox | Counts toward the 4 enclosed units |
-| Toolhead sensing | AMS buffer; printer sensors configured in AFC | AMS buffer; printer sensors configured in AFC | AMS buffer; printer sensors configured in AFC | Optional toolhead sensor; odometer can detect arrival | Printer sensors configured in AFC |
-| Buffer / hub | Stock AMS buffer | Stock AMS buffer | Stock AMS buffer | No stock buffer; optional external buffer | Its own buffer |
+| Toolhead sensing | AMS buffer; printer sensors configured in AFC | AMS buffer; printer sensors configured in AFC | AMS buffer; printer sensors configured in AFC | Optional toolhead sensor; odometer can detect arrival | Optional toolhead sensor; buffer and odometer can detect arrival |
+| Buffer / hub | Stock AMS buffer | Stock AMS buffer | Stock AMS buffer | No stock buffer; optional external buffer | A buffer of its own in every lane |
 | RFID tags | Material, color, temperatures, spool identity | Material, color, temperatures, spool identity | Material, color, temperatures, spool identity | Material, color, temperatures, UID and reel UUID | No tag reader |
 | Untagged spools | Supported; set lane details | Supported; set lane details | Supported; set lane details | Supported; set lane details | Supported; set lane details |
 | Drying | No built-in heater | Built-in heater; up to 65 °C | Built-in heater; up to 85 °C | No built-in heater | No built-in heater |
-| Temperature / humidity | Model-dependent reporting | Temperature and humidity reporting | Temperature and humidity reporting | No built-in humidity sensor | As its firmware reports |
+| Temperature / humidity | Model-dependent reporting | Temperature and humidity reporting | Temperature and humidity reporting | No built-in humidity sensor | No built-in sensors |
 | Remaining filament | Estimate on supported tagged spools | Estimate on supported tagged spools | Estimate on supported tagged spools | Uses Spoolman or manually set weight | Uses Spoolman or manually set weight |
-| Load / unload | Controlled through AFC | Controlled through AFC | Controlled through AFC | Controlled through AFC; parks filament clear of splitter | Controlled through AFC; unload stops just short so the tip stays in the lane |
+| Load / unload | Controlled through AFC | Controlled through AFC | Controlled through AFC | Controlled through AFC; parks filament clear of splitter | Controlled through AFC; lanes can wait at the splitter |
 | Path management | Learns path on first load | Learns path on first load | Learns path on first load | Learns path on first load via odometer | Learns path on first load via odometer |
 | Overfeed protection | AFC loading limits and sensor checks | AFC loading limits and sensor checks | AFC loading limits and sensor checks | Stops 250 mm past learned path | AFC loading limits and sensor checks |
 | Jam handling | AFC detects and handles failed loads | AFC detects and handles failed loads | AFC detects and handles failed loads | AMS Lite stall reporting and AFC handling | AFC detects and handles failed loads |
-| Filament grip / clogs | Printer/AFC sensor configuration | Printer/AFC sensor configuration | Printer/AFC sensor configuration | Odometer checks movement and can trigger AFC pause | Presses into the extruder gears before they turn |
+| Filament grip / clogs | Printer/AFC sensor configuration | Printer/AFC sensor configuration | Printer/AFC sensor configuration | Odometer checks movement and can trigger AFC pause | Every load is checked for grip and fed again if it slipped |
 | Stuck spool | AMS errors handled by AFC | AMS errors handled by AFC | AMS errors handled by AFC | AMS Lite reports stuck/tangled spool | Handled by AFC |
-| Firmware updates | Bambu's firmware, from the printer or the display | Bambu's firmware, from the printer or the display | Bambu's firmware, from the printer or the display | Not through BridgeBox | Not through BridgeBox |
+| Firmware updates | Bambu's firmware, from the printer or the display | Bambu's firmware, from the printer or the display | Bambu's firmware, from the printer or the display | Not through BridgeBox | Over its own USB port; AFC comes with firmware for it |
 
 ## AMS Lite support
 
@@ -141,6 +141,33 @@ The AMS Lite is the four-spool system used with the Bambu A1 series. Since it do
 
 <sub>Not to scale. All four trays share the splitter and the toolhead sensor, if there is one. A load ends at the sensor, or without one where the odometer stalls at the extruder gears, and an unload pulls back just far enough to clear the splitter instead of reeling the tube home.</sub>
 
+## BMCU support
+
+The BMCU is a community-built feeder for four spools that stands in for an AMS 1. BridgeBox runs it on the same bus as Bambu's own units, or by itself.
+
+**It takes a bay like any other unit.** A BMCU counts as one of the four boxed units a BridgeBox runs, in any mix with AMS 1 and AMS 2 Pro units, with up to eight AMS HTs beside them. AFC recognizes it by itself. Its lanes and tool numbers show up without a config edit and come back the same after a restart.
+
+**Any BMCU firmware works.** Keep the one your BMCU has, or flash the one that comes with AFC. AFC's firmware takes its address from BridgeBox, slows the feed as the filament reaches the extruder, and can hold each lane right at your splitter. It is built from Paweł Jarczak's BMCU-C and comes with its source.
+
+**A toolhead sensor is optional.** With one, the BMCU feeds until the sensor sees the filament, then presses it into the extruder gears. Without one, the lane ends the load itself: at the gears its buffer fills up and its odometer stops, and the feed stops there.
+
+**Every load is checked.** The extruder turns, and the lane has to see the filament move with it. That proves the gears have hold of it. If they don't, AFC backs the lane off and feeds it again. A lane that still won't load is pulled back, and AFC pauses the print and says why.
+
+**Lanes wait at your splitter.** With AFC's firmware, you set how far from the BMCU each lane waits. A new spool is fed to that point as soon as it goes in, and an unload stops there, so a filament change only runs the last stretch. On other firmware, an unload pulls back the length that firmware was built with, and AFC learns that length from the first one.
+
+**It learns its own path.** On the first load, the lane's odometer measures the run from the BMCU to the extruder, and AFC keeps that figure for the unit. After that, a load that runs well past it is stopped.
+
+**Spools come from Spoolman or from you.** Pick a lane's spool in Spoolman, or set its material and color by hand, and AFC counts its weight down as it prints. When the spool ends, AFC pauses the print or changes to the lane's backup.
+
+The [BMCU page](https://bridgebox.dev/docs/bridgebox/bmcu.html) of the documentation covers wiring, setup and AFC's firmware.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/bmcu-dark.webp">
+  <img alt="A BMCU&#x27;s four lanes, not to scale. Each lane has a feeder and a buffer of its own. Four tubes run from the BMCU to a splitter, then one tube runs into the toolhead, through an optional toolhead sensor to the extruder gears. Lane 1 is loaded: its load ended at the gears, where its buffer filled up and its odometer stopped. The other three lanes are parked just short of the splitter. The path length from the BMCU to the extruder is learned on the first load. An eject pulls the filament all the way back to the BMCU." src="assets/readme/bmcu-light.webp" width="100%">
+</picture>
+
+<sub>Not to scale. Each lane has a feeder, an odometer and a buffer of its own, and all four share the splitter and the toolhead sensor, if there is one. A load ends where the lane's buffer fills up at the extruder gears, and an unload parks the lane short of the splitter, ready for its next load.</sub>
+
 ## What you'll need
 
 ### A Klipper printer running AFC
@@ -165,13 +192,13 @@ This is a maker's product, not an appliance, so there is Klipper config to set u
 
 ### An AMS Lite needs a BridgeBox of its own
 
-Nothing else can share its bus, so boxed units and HTs go on a second BridgeBox. A toolhead sensor is optional: a filament switch after the splitter its four tubes share ends each load (on a Snapmaker U1, the U1's own sensor), and without one the AMS Lite's odometer finds the extruder gears. The [AMS Lite section](#the-a1s-ams-lite-on-a-bridgebox-of-its-own) has the rest.
+Nothing else can share its bus, so boxed units and HTs go on a second BridgeBox. A toolhead sensor is optional: a filament switch after the splitter its four tubes share ends each load (on a Snapmaker U1, the U1's own sensor), and without one the AMS Lite's odometer finds the extruder gears. The [AMS Lite section](#ams-lite-support) has the rest.
 
 ## Technical specifications
 
 | | |
 |---|---|
-| **Works with** | Bambu Lab AMS 1 · AMS 2 Pro · AMS HT · AMS Lite, all stock and unmodified; BMCU; Bambu Lab's filament switch |
+| **Works with** | Bambu Lab AMS 1 · AMS 2 Pro · AMS HT · AMS Lite, all stock and unmodified; BMCU, on any BMCU firmware; Bambu Lab's filament switch |
 | **How many** | 4 boxed units (AMS 1, AMS 2 Pro or BMCU) + 8 HT per BridgeBox, 24 bays (Bambu's limit, not ours), or one AMS Lite on its own. A printer can run more than one BridgeBox |
 | **Connects at** | The filament buffer's 4-pin socket, the printer's own plug. On an AMS Lite, its cable in the A1's place |
 | **Bus** | RS-485, half-duplex, 1,228,800 baud |

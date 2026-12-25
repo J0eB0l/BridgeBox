@@ -15,7 +15,7 @@ open. To use an AMS with a Bambu printer again, unplug it from the BridgeBox and
 | AMS 2 Pro | 4 | Up to 4 boxed units per BridgeBox | Yes, up to 65 °C |
 | AMS HT | 1 | Up to 8 per BridgeBox | Yes, up to 85 °C |
 | AMS Lite | 4 | One, on a BridgeBox of its own | No |
-| BMCU | 4 | Counts as a boxed unit | No |
+| [BMCU](bmcu.md) | 4 | Up to 4 boxed units per BridgeBox | No |
 
 A single BridgeBox runs up to four boxed units (AMS 1, AMS 2 Pro and BMCU in any mix) plus eight AMS HT units, for a total
 of 24 lanes. That limit comes from how Bambu addresses units on the bus, not from AFC. You can add a second BridgeBox
@@ -28,7 +28,8 @@ to the same printer if you need more lanes or a second extruder.
 
 !!! note "BMCU"
 
-    A BMCU is a community-built unit that stands in for an AMS 1. It has no tag reader. See [BMCU](bmcu.md).
+    A BMCU is a community-built feeder that stands in for an AMS 1. It runs on any BMCU firmware, beside Bambu's
+    units or by itself. See [BMCU](bmcu.md) for connecting it, how it loads and unloads, and AFC's firmware for it.
 
 ## How it works
 

@@ -95,6 +95,7 @@ auto_error_recovery_limit: 1
 | `measure_on_insert` | `True` | Measure how much filament a tagged spool holds when it is inserted. See [Spools, RFID and Spoolman](spools.md). |
 | `auto_scan` | `True` | Ask the unit to read a spool's tag as soon as it goes in. |
 | `sync_measured_to_spoolman` | `True` | Write the remaining weight the AMS measures back to Spoolman. |
+| `dist_hub` | `60` | On a [BMCU](bmcu.md#unloading) with AFC's firmware, how far past its own lane switch each lane waits, in mm. |
 
 On a [BMCU](bmcu.md), `measure_on_insert` and `auto_scan` start off, since it neither measures a spool nor reads
 its tag. Setting either in a section turns it back on.
