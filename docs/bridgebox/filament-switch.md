@@ -50,6 +50,9 @@ What is found is saved with the chain's state. The chain's lanes don't load unti
   toolhead, it goes back to the extruder its unit starts on.
 - Before every load, AFC points the lane's inlet at its extruder's outlet. An inlet that holds filament is never
   moved, so when two lanes on one inlet go to different extruders, the first is unloaded before the second loads.
+- A BoxTurtle lane that loads into a toolhead without a sensor of its own has to show at its inlet. When the inlet
+  still reads empty at the end of the feed, the load stops with an error and a running print pauses: the filament is
+  stuck on the way, or the unit is plumbed into the other inlet.
 
 ## Printing
 
