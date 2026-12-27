@@ -53,6 +53,21 @@ BridgeBox talks to Klipper over **USB** or **WiFi**.
 
 BridgeBox is **not** a Klipper `[mcu]`. Never add it to an `[mcu]` section or flash Klipper onto it.
 
+## The light on the BridgeBox
+
+| Light | What it means |
+| --- | --- |
+| Green | A unit is connected and no filament is loaded to a toolhead. |
+| Blue | Filament is loaded to a toolhead. The light blinks while a unit loads or unloads. |
+| Red | No unit has answered since the BridgeBox started. Check the unit's power and its cable. |
+| Red, blinking | The connected units have all stopped answering. |
+| Purple, blinking | The BridgeBox is not on a WiFi network and no printer uses it over USB. Its [setup hotspot](connection.md#wifi) is on. |
+| Yellow, blinking | A firmware update is being written. Leave the power on. |
+
+The green and the blue are yours to choose, with `led_bridge_ready` and `led_bridge_tool_loaded` in the
+[chain options](configuration.md#chain-options). `TURN_OFF_AFC_LED` turns these two off together with AFC's other LEDs,
+and `TURN_ON_AFC_LED` turns them back on.
+
 ## Clearing its WiFi
 
 To move the BridgeBox to another printer or network, run

@@ -59,8 +59,8 @@ then `RESTART`. The chain then takes the next free BridgeBox it finds on USB.
 
     Use this when the BridgeBox will never be on a USB cable.
 
-    1. Power the BridgeBox. On a phone, join its `bb-bridge-XXXX` hotspot; the setup page opens by itself, or browse
-       to `http://10.42.42.1`.
+    1. Power the BridgeBox. Its light blinks purple. On a phone, join its `bb-bridge-XXXX` hotspot; the setup page
+       opens by itself, or browse to `http://10.42.42.1`.
     2. Choose your network and enter its password. Note the address the page shows.
     3. Put that address in the section in place of `serial_port: auto`:
 

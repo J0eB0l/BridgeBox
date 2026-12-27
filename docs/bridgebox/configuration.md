@@ -66,6 +66,8 @@ The `[AFC_extruder]` this chain feeds. One chain feeds one extruder. Each AMS fe
 | `release_grace` | `10` | Seconds offline before `auto_drop` drops a unit (minimum 2). |
 | `enroll_grace` | `15` | Seconds a unit must stay online before its bay is saved for it. |
 | `buffer_type` | `bambu` | `bambu` follows the AMS buffer's tension and also watches the AMS odometer, so the buffer can stand in for a toolhead sensor. `FPS_PSF` follows the tension only. |
+| `led_bridge_ready` | half bright green | Color of the [BridgeBox's light](hardware.md#the-light-on-the-bridgebox) while units are connected and nothing is loaded: `R,G,B,W` from 0 to 1, or `rainbow`. |
+| `led_bridge_tool_loaded` | half bright blue | The same for filament loaded to a toolhead. |
 | `dry_max_temp` | `0` | Drying ceiling in °C for every heated unit. `0` uses each model's own (AMS 2 Pro 65, AMS HT 85). A higher value never raises it. |
 | `state_file` | this file | Where the chain keeps [what it learns](#saved-state). With the section in `printer.cfg`, the default is `AFC/AFC_BridgeBox_1.cfg`. |
 
