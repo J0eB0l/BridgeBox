@@ -245,7 +245,7 @@ All features described here have been tested and proven functional. Development 
 
 ## Developed in collaboration with AFC
 
-BridgeBox was developed in conjunction with the AFC team to bring Bambu AMS support to Klipper-based printers. While the AFC-Klipper-Add-On project is open source, the BridgeBox transport component is proprietary and licensed exclusively to the AFC project. A big thank you to the AFC team for their collaboration, support, and contributions throughout development.
+BridgeBox was developed in conjunction with the AFC team to bring Bambu AMS support to Klipper-based printers. The AFC-Klipper-Add-On, including all of its BridgeBox code, is open source under the GNU GPLv3. The firmware on the BridgeBox itself is proprietary. A big thank you to the AFC team for their collaboration, support, and contributions throughout development.
 
 A special thank you to a member of our community who has chosen to remain anonymous. They redesigned the BridgeBox board and its case and refined every detail of both, and the hardware is far better for their skill and generosity.
 
