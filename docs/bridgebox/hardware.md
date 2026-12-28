@@ -1,13 +1,16 @@
 # Hardware and Wiring
 
 <figure markdown="span">
-  ![The BridgeBox in its case](../assets/images/bridgebox/case-photo-2026-11.webp){ width="420" loading=lazy }
+  ![The BridgeBox in its case, with the power jack and two AMS ports on the front](../assets/images/bridgebox/case-2026-12.webp){ width="420" loading=lazy }
 </figure>
 
 ## Connecting the AMS
 
 BridgeBox connects at the same place a Bambu printer does: the four-pin socket on the AMS filament buffer. Unplug
 the printer's cable from the buffer and plug the BridgeBox cable in its place.
+
+The BridgeBox has two AMS ports. Both are on the same bus, so you can use either one, or put a buffer on each. The
+limit on units is for the whole BridgeBox, not for each port.
 
 - **Boxed units (AMS 1, AMS 2 Pro) and AMS HT:** keep the stock buffer and the stock cables between units. Connect
   the units to each other exactly as they would be on a Bambu printer. BridgeBox finds every unit on the bus by itself.
@@ -81,7 +84,7 @@ BridgeBox comes in a 3D-printed case. The STL files are included, so you can pri
 colors.
 
 <figure markdown="span">
-  ![A BridgeBox board](../assets/images/bridgebox/board-2026-11.webp){ width="420" loading=lazy }
+  ![A BridgeBox board](../assets/images/bridgebox/board-2026-12.webp){ width="420" loading=lazy }
 </figure>
 
 ## Toolhead sensor
