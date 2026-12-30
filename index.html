@@ -144,6 +144,9 @@
     padding:.6rem 1.1rem;border-radius:6px;margin-top:.3rem
   }
   .hero-docs:hover{background:#7cc6ea}
+  .hero-links{display:flex;flex-wrap:wrap;gap:.7rem}
+  .hero-docs.alt{background:none;color:var(--deep-ink);box-shadow:inset 0 0 0 1px #54b3e2}
+  .hero-docs.alt:hover{background:rgba(84,179,226,.16)}
   .badge{
     font-family:var(--mono);font-size:.72rem;letter-spacing:.03em;
     padding:.28rem .6rem;border:1px solid var(--deep-rule);border-radius:2px;
@@ -269,7 +272,10 @@
           <span class="badge">BMCU</span>
           <span class="badge">Filament switch</span>
         </div>
-        <a class="hero-docs" href="docs/">Read the documentation <span aria-hidden="true">&rarr;</span></a>
+        <div class="hero-links">
+          <a class="hero-docs" href="https://pulsar-3d.com/products/bridgebox">Order from Pulsar 3D <span aria-hidden="true">&rarr;</span></a>
+          <a class="hero-docs alt" href="docs/">Read the documentation <span aria-hidden="true">&rarr;</span></a>
+        </div>
       </div>
       <div class="hero-shots">
         <figure>
@@ -733,7 +739,7 @@
         </div>
         <div class="need">
           <h3>A 24&nbsp;V 2–4&nbsp;A supply</h3>
-          <p>The AMS was powered by the printer; now it needs its own — the one thing not in the box. Any 24&nbsp;V adapter from 2 to 4&nbsp;A does it: the draw stays under 1&nbsp;A even with an AMS 2 Pro drying on it, and a 2&nbsp;A fuse on the board holds the ceiling whatever you plug in. The barrel matches an AMS 2 Pro's own adapter, so a spare one goes straight in. Buying rather than raiding a drawer? One AMS 2 Pro can dry off this supply; any other unit drying at the same time needs an adapter of its own.</p>
+          <p>The AMS was powered by the printer; now it needs its own, which is not in the box. Any 24&nbsp;V adapter from 2 to 4&nbsp;A does it: the draw stays under 1&nbsp;A even with an AMS 2 Pro drying on it, and a 2&nbsp;A fuse on the board holds the ceiling whatever you plug in. The barrel matches an AMS 2 Pro's own adapter, so a spare one goes straight in. Buying rather than raiding a drawer? One AMS 2 Pro can dry off this supply; any other unit drying at the same time needs an adapter of its own.</p>
         </div>
         <div class="need warn">
           <h3>One dryer can run off the bridge</h3>
@@ -869,7 +875,7 @@
         <p>A special thank you to a member of our community who has chosen to remain anonymous. They redesigned the BridgeBox board and its case and refined every detail of both, and the hardware is far better for their skill and generosity.</p>
         <p>Want to learn more about the software behind BridgeBox? Visit the <a href="https://github.com/AFCProject/AFC-Klipper-Add-On">AFC-Klipper-Add-On GitHub repository</a> or the <a href="https://www.afcproject.dev/">AFC documentation</a>.</p>
       </div>
-      <a class="maker" href="https://pulsar-3d.com/">
+      <a class="maker" href="https://pulsar-3d.com/products/bridgebox">
         <span class="maker-label">BridgeBox units are produced and distributed exclusively by</span>
         <img src="assets/pulsar3d.webp" alt="Pulsar 3D" width="720" height="307" loading="lazy">
       </a>
@@ -881,7 +887,7 @@
 <footer>
   <div class="wrap">
     <p><strong>BridgeBox</strong> — use your Bambu AMS with Klipper.</p>
-    <p class="badge live" style="align-self:flex-start;margin:0">Available soon</p>
+    <p class="badge live" style="align-self:flex-start;margin:0"><a href="https://pulsar-3d.com/products/bridgebox" style="color:inherit">Available now from Pulsar 3D</a></p>
     <p>BridgeBox is an independent product. It is not made by, affiliated with or endorsed by Bambu Lab. Bambu Lab's product names are used only to say which units it works with.</p>
   </div>
 </footer>

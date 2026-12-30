@@ -6,6 +6,8 @@ BridgeBox connects a stock Bambu AMS to a Klipper printer through AFC-Klipper-Ad
 
 Running on hardware: AMS 1, AMS 2 Pro, AMS HT, AMS Lite, BMCU, and Bambu's filament switch.
 
+Order one: **[BridgeBox at Pulsar 3D](https://pulsar-3d.com/products/bridgebox)**
+
 The full page: **[bridgebox.dev](https://bridgebox.dev/)**
 
 Setting it up with AFC: **[bridgebox.dev/docs](https://bridgebox.dev/docs/)**
@@ -176,7 +178,7 @@ BridgeBox works with [AFC-Klipper-Add-On](https://github.com/AFCProject/AFC-Klip
 
 ### A 24 V 2–4 A supply
 
-The AMS was powered by the printer; now it needs its own — the one thing not in the box. Any 24 V adapter from 2 to 4 A does it: the draw stays under 1 A even with an AMS 2 Pro drying on it, and a 2 A fuse on the board holds the ceiling whatever you plug in. The barrel matches an AMS 2 Pro's own adapter, so a spare one goes straight in. Buying rather than raiding a drawer? One AMS 2 Pro can dry off this supply; any other unit drying at the same time needs an adapter of its own.
+The AMS was powered by the printer; now it needs its own, which is not in the box. Any 24 V adapter from 2 to 4 A does it: the draw stays under 1 A even with an AMS 2 Pro drying on it, and a 2 A fuse on the board holds the ceiling whatever you plug in. The barrel matches an AMS 2 Pro's own adapter, so a spare one goes straight in. Buying rather than raiding a drawer? One AMS 2 Pro can dry off this supply; any other unit drying at the same time needs an adapter of its own.
 
 ### One dryer can run off the bridge
 
@@ -254,10 +256,10 @@ A special thank you to a member of our community who has chosen to remain anonym
 
 BridgeBox units are produced and distributed exclusively by
 
-<a href="https://pulsar-3d.com/"><img src="assets/pulsar3d.webp" alt="Pulsar 3D" width="240"></a>
+<a href="https://pulsar-3d.com/products/bridgebox"><img src="assets/pulsar3d.webp" alt="Pulsar 3D" width="240"></a>
 
 ---
 
-**BridgeBox** — use your Bambu AMS with Klipper. Available soon.
+**BridgeBox** — use your Bambu AMS with Klipper. [Available now from Pulsar 3D](https://pulsar-3d.com/products/bridgebox).
 
 BridgeBox is an independent product. It is not made by, affiliated with or endorsed by Bambu Lab. Bambu Lab's product names are used only to say which units it works with.
