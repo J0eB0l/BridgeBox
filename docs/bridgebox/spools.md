@@ -93,6 +93,45 @@ web interface.
     The AMS Lite does not measure either; see [AMS Lite](ams-lite.md). A [BMCU](bmcu.md) neither measures nor reads
     tags.
 
+## When a spool runs out
+
+With `finish_tail_on_runout`, the print uses up the filament still in the tube after a spool ends, then changes to the
+lane's runout lane, or pauses if it has none. Turn it on in the chain section:
+
+```ini
+[AFC_BridgeBox Chain_1]
+finish_tail_on_runout: True
+```
+
+The AMS pushes the tail until it has left the unit, and the extruder pulls the rest. What tells AFC the tail is used up
+depends on the extruder:
+
+=== "With a toolhead sensor"
+
+    The tail ends when the sensor reads empty.
+
+=== "Without a toolhead sensor"
+
+    This includes `pin_tool_start: buffer`. AFC counts the filament the extruder uses and ends the tail 50 mm short of
+    the path the unit measured on its loads. Set `tail_size`, in mm, to use a length of your own. A runout before the
+    unit has measured its path pauses the print.
+
+You can put a new spool in the empty bay while the tail prints. It is fed the next time its lane loads.
+
+### A tool change during the tail
+
+An AMS can't pull a tail back, so a tool change that comes first purges the rest of it. With a long tube that can be a
+few meters of filament. The empty lane's `T#` then goes to its runout lane, if it has one. The purge uses AFC's poop, so
+with poop off the print pauses instead.
+
+Set `purge_tail: False` to have the print pause so you can pull the tail out yourself. Then run `UNSET_LANE_LOADED`,
+load the lane the message names, and resume.
+
+### With `finish_tail_on_runout` off
+
+This is the default. A lane whose runout lane feeds another extruder changes to it right away. Any other runout pauses
+the print: pull the leftover filament out, load the next spool and resume.
+
 ## Re-reading a tag
 
 To read a tag again on a spool that is already seated, or every tag in a unit:

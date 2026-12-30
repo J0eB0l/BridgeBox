@@ -75,7 +75,8 @@ On the AMS 2 Pro and the AMS HT, start and stop drying from Klipper and watch te
 AFC detects failed loads and jams, retries when it can and pauses the print when it can't. If the BridgeBox link drops
 during a print, AFC pauses the print after 5 seconds of silence; a load in progress rides out 12 seconds.
 
-When filament runs out, AFC can pause the print or switch to a runout lane, as with any other AFC unit.
+When filament runs out, AFC can pause the print or switch to a runout lane, and it can print the filament left in the
+tube first. See [When a spool runs out](spools.md#when-a-spool-runs-out).
 
 ### Filament switch
 

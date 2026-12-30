@@ -97,7 +97,8 @@ To take a spool out, eject its lane with `LANE_UNLOAD LANE=<lane>`. The BMCU pul
 Push the filament into a lane until the BMCU takes it. Then pick the lane's spool in Spoolman, or set its material and
 color by hand. AFC counts the weight down as it prints, and the lane keeps its spool through a restart.
 
-When a spool ends, AFC pauses the print or changes to the lane's runout lane, as with any other AFC unit.
+When a spool ends, AFC pauses the print or changes to the lane's runout lane, and it can print the filament left in the
+tube first. See [When a spool runs out](spools.md#when-a-spool-runs-out).
 
 ## AFC's BMCU firmware
 

@@ -69,7 +69,7 @@ AFC detects failed loads and jams, retries when possible, and pauses the print i
 
 If BridgeBox loses its connection during a print, AFC pauses the job. Short interruptions during a filament load have a separate timeout.
 
-When filament runs out, AFC can pause the print or switch to a configured backup lane. The AMS can then feed out the remaining filament for removal.
+When filament runs out, AFC can pause the print or switch to a configured backup lane. The AMS can then feed out the remaining filament for removal, or the print can use it up first.
 
 ### Multiple AMS units
 

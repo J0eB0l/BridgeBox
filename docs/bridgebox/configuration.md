@@ -97,7 +97,12 @@ auto_error_recovery_limit: 1
 | `measure_on_insert` | `True` | Measure how much filament a tagged spool holds when it is inserted. See [Spools, RFID and Spoolman](spools.md). |
 | `auto_scan` | `True` | Ask the unit to read a spool's tag as soon as it goes in. |
 | `sync_measured_to_spoolman` | `True` | Write the remaining weight the AMS measures back to Spoolman. |
+| `finish_tail_on_runout` | `False` | Print the filament left in the tube when a spool ends, before changing to the runout lane or pausing. See [When a spool runs out](spools.md#when-a-spool-runs-out). |
+| `tail_size` | `0` | Length of that tail in mm, for an extruder without a toolhead sensor. `0` uses the path the unit measured. |
+| `purge_tail` | `True` | Purge the rest of the tail when a tool change comes before it is used up. `False` pauses for you to pull it out. |
 | `dist_hub` | `60` | On a [BMCU](bmcu.md#unloading) with AFC's firmware, how far past its own lane switch each lane waits, in mm. |
+
+The three tail options can also go in `[AFC]`, where they apply to every unit on the printer.
 
 On a [BMCU](bmcu.md), `measure_on_insert` and `auto_scan` start off, since it neither measures a spool nor reads
 its tag. Setting either in a section turns it back on.
