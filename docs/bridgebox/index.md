@@ -93,6 +93,7 @@ remembers its bay, so it comes back on the same lanes and `T#` after a restart. 
 - A Klipper printer running the AFC-Klipper-Add-On.
 - A BridgeBox and a 24 V power supply for it. See [Hardware and Wiring](hardware.md).
 - One or more Bambu AMS units with their stock buffer and cables.
+- A 4-pin buffer cable to connect the buffer to the BridgeBox (not included).
 - A toolhead filament sensor on the extruder the AMS feeds, or the AMS buffer standing in for one (see
   [Configuration](configuration.md#extruder)).
 - Optionally, Spoolman 0.27 or newer for spool tracking.

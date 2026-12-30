@@ -180,6 +180,10 @@ BridgeBox works with [AFC-Klipper-Add-On](https://github.com/AFCProject/AFC-Klip
 
 The AMS was powered by the printer; now it needs its own, which is not in the box. Any 24 V adapter from 2 to 4 A does it: the draw stays under 1 A even with an AMS 2 Pro drying on it, and a 2 A fuse on the board holds the ceiling whatever you plug in. The barrel matches an AMS 2 Pro's own adapter, so a spare one goes straight in. Buying rather than raiding a drawer? One AMS 2 Pro can dry off this supply; any other unit drying at the same time needs an adapter of its own.
 
+### A 4-pin buffer cable
+
+It connects the filament buffer to BridgeBox, in the place of the Bambu printer's own cable. It is not included. An AMS Lite has no buffer and connects with its own cable instead.
+
 ### One dryer can run off the bridge
 
 One AMS 2 Pro can dry on the bridge's own supply, over the same wire as everything else. A second one heating off that wire would pull the supply down and reset every unit on it, so AFC won't start it while the first is drying on bridge power. Plug an adapter into either one, even mid-cycle, and the block lifts. An AMS HT always needs its own mains cord to heat.
