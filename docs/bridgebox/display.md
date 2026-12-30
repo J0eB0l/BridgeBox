@@ -277,6 +277,21 @@ that up first: [Updating the AMS units](firmware.md#updating-the-ams-units) says
 
 The panel's update page has the same on its **AMS** card: pick the unit and the version, then press **Flash AMS**.
 
+## HelixScreen
+
+[HelixScreen](https://github.com/prestonbrown/helixscreen), the open source touchscreen interface for Klipper, supports BridgeBox too. It runs on many
+printers' own screens, a Raspberry Pi, or a separate device on your network, and needs nothing extra on the BridgeBox.
+
+- **Units come and go live.** An AMS you plug in shows up with its bays, spools and dryer, and one you unplug leaves.
+- **Drying.** Start and stop the dryer of an AMS 2 Pro or AMS HT, set the temperature and up to 24 hours, and turn the
+  spools while they dry with **Rotate spools**. The chamber temperature and humidity show with it.
+- **Each unit as its own model**, the BMCU included.
+- **Filament switch.** Load on a lane that can go either way asks which toolhead to feed.
+- **Scan Spool Tag** in a slot's menu reads the tag where the spool sits.
+
+BridgeBox support is in HelixScreen 1.2 and newer. If 1.2 isn't offered yet, set **Settings > Updates > Update
+Channel** to **Beta**, then tap **Check for Updates**.
+
 ## What can go wrong
 
 | The panel shows | Meaning |

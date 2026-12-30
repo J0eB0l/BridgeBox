@@ -245,6 +245,19 @@ The touchscreen connects over Wi-Fi and doesn't control the filament bus directl
 
 <sub>The panel's own screens, rendered from its firmware. One unit fills the screen at a time; the Unit button opens a list of every unit on the bridge, and with All AFC units ticked, every other AFC unit on the printer too, like the ACE 2. Units with a heater have a Dryer Menu that sets the temperature and time from the filament type, as on the AMS HT. Tap a spool for Load, Unload, Eject and Reset lane. The printer button switches between printers, Load through a filament switch asks for the extruder, and Settings > Flash AMS shows each AMS unit's firmware and offers Bambu's newer one.</sub>
 
+## BridgeBox on HelixScreen
+
+Already running [HelixScreen](https://github.com/prestonbrown/helixscreen), or looking for a reason to? It speaks BridgeBox. The open source touchscreen interface for Klipper has BridgeBox's advanced features built right in, so your AMS feels like part of the printer.
+
+- **Hot-swap.** Connect another AMS and it joins the screen by itself, bays, spools and dryer included. Unplug it and it leaves just as cleanly.
+- **Drying.** Start and stop drying on an AMS 2 Pro or AMS HT, choose the temperature and a time of up to 24 hours, and turn the spools while they dry. Chamber temperature and humidity are on the same screen.
+- **Drawn to match.** Each unit is drawn as the model it is, down to the BMCU, with every spool in its own color.
+- **Filament switch.** Load a lane that sits behind a filament switch and HelixScreen asks which toolhead it should feed, then sets the switch for you.
+- **Spool tags.** Tap a slot and choose Scan Spool Tag to read the spool where it sits and fill in the lane.
+- **Everyday use.** Filament changes, Spoolman spools and the rest of your printer's controls live on the same touchscreen.
+
+HelixScreen is made by Preston Brown and runs on many printers' own screens, a Raspberry Pi, or a separate device on your network. BridgeBox support is in version 1.2 and newer. [Get HelixScreen on GitHub](https://github.com/prestonbrown/helixscreen).
+
 ## Development status
 
 All features described here have been tested and proven functional. Development is ongoing, and while these features are working, some may not be fully integrated or available in the initial release. Additional functionality will be introduced as development continues.
