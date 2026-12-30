@@ -279,8 +279,9 @@ The panel's update page has the same on its **AMS** card: pick the unit and the 
 
 ## HelixScreen
 
-[HelixScreen](https://github.com/prestonbrown/helixscreen), the open source touchscreen interface for Klipper, supports BridgeBox too. It runs on many
-printers' own screens, a Raspberry Pi, or a separate device on your network, and needs nothing extra on the BridgeBox.
+[HelixScreen](https://github.com/prestonbrown/helixscreen), the open source touchscreen interface for Klipper, controls
+BridgeBox and its advanced features through AFC. It runs on many printers' own screens, a Raspberry Pi, or a separate
+device on your network, and needs nothing extra on the BridgeBox.
 
 - **Units come and go live.** An AMS you plug in shows up with its bays, spools and dryer, and one you unplug leaves.
 - **Drying.** Start and stop the dryer of an AMS 2 Pro or AMS HT, set the temperature and up to 24 hours, and turn the

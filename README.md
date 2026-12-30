@@ -247,7 +247,7 @@ The touchscreen connects over Wi-Fi and doesn't control the filament bus directl
 
 ## BridgeBox on HelixScreen
 
-Already running [HelixScreen](https://github.com/prestonbrown/helixscreen), or looking for a reason to? It speaks BridgeBox. The open source touchscreen interface for Klipper has BridgeBox's advanced features built right in, so your AMS feels like part of the printer.
+Run your AMS from [HelixScreen](https://github.com/prestonbrown/helixscreen). The open source touchscreen interface for Klipper controls BridgeBox through AFC, advanced features included: drying, hot-swapped units, the filament switch and spool tags are all on your printer's screen.
 
 - **Hot-swap.** Connect another AMS and it joins the screen by itself, bays, spools and dryer included. Unplug it and it leaves just as cleanly.
 - **Drying.** Start and stop drying on an AMS 2 Pro or AMS HT, choose the temperature and a time of up to 24 hours, and turn the spools while they dry. Chamber temperature and humidity are on the same screen.
