@@ -13,7 +13,7 @@ the load. Run the command again to unload the TPU or turn the module off.
   of the module's inlet.
 - There is no section to add. The first `[AFC_BridgeBox]` chain brings the command, on any extruder of the printer.
 
-Bambu Lab rates the module for TPU of 85A and harder.
+The module takes TPU from 85A to 95A HF.
 
 ## Turning it on
 
