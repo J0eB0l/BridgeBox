@@ -29,6 +29,7 @@ The documentation is organized into several sections, each covering a specific p
 - [**AMS Lite**](bridgebox/ams-lite.md): How the AMS Lite differs from the boxed units.
 - [**BMCU**](bridgebox/bmcu.md): Connecting a BMCU, how it loads and unloads, and AFC's firmware for it.
 - [**Filament Switch**](bridgebox/filament-switch.md): Loading any lane into either of two extruders.
+- [**TPU Feed Assist**](bridgebox/tpu-assist.md): Printing soft TPU through Bambu Lab's TPU Feed Assist Module.
 - [**Firmware Updates**](bridgebox/firmware.md): Updating the BridgeBox and the AMS units themselves.
 - [**Touchscreen Display**](bridgebox/display.md): The optional BridgeBox display.
 - [**Klipper Commands**](bridgebox/commands.md): Every BridgeBox and Bambu AMS command.

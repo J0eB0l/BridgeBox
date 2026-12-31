@@ -259,6 +259,19 @@ The filament switch commands (`AFC_BRIDGEBOX_SWITCH_ASSIGN`, `_SETUP`, `_IDENTIF
 
 -----
 
+## TPU feed assist
+
+### AFC_TPU_ASSIST
+
+Turns Bambu Lab's TPU Feed Assist Module on or off for an extruder and leads through loading and unloading TPU, with
+popups. [TPU Feed Assist](tpu-assist.md#command) lists what each `ACTION` does.
+
+```
+AFC_TPU_ASSIST
+```
+
+-----
+
 ## Advanced
 
 These are for diagnosing a problem or tuning a unit by hand. You should not need them in normal use.

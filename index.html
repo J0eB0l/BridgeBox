@@ -271,6 +271,7 @@
           <span class="badge">AMS Lite</span>
           <span class="badge">BMCU</span>
           <span class="badge">Filament switch</span>
+          <span class="badge">TPU feed assist</span>
         </div>
         <div class="hero-links">
           <a class="hero-docs" href="https://pulsar-3d.com/products/bridgebox">Order from Pulsar 3D <span aria-hidden="true">&rarr;</span></a>
@@ -726,6 +727,33 @@
     </div>
   </section>
 
+  <section class="band" id="tpu-assist">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">TPU feed assist</p>
+        <h2>TPU feed assist support</h2>
+      </div>
+      <div class="lite-grid">
+        <div class="prose">
+          <p class="lede">Print soft TPU beside your AMS. Bambu Lab's TPU Feed Assist Module takes its power from the BridgeBox and pushes the filament to the toolhead you pick, and one command sets it all up.</p>
+          <p><strong>Popups lead the way.</strong> Run <code>AFC_TPU_ASSIST</code> and pick the extruder the module is on. AFC unloads that toolhead, shows each step, feeds the TPU slowly to the nozzle and asks whether it came out.</p>
+          <p><strong>TPU gets a tool number of its own.</strong> Slice for it like for any other filament. The lanes of your AMS units keep theirs, and the other toolheads keep working as before.</p>
+          <p><strong>On when you need it, off when you don't.</strong> Run the command again to unload the TPU or turn the module off. AFC then gives the toolhead back to its usual lanes. It stays on over a restart, so a spool of TPU can stay loaded.</p>
+          <p>The <a href="docs/bridgebox/tpu-assist.html">TPU Feed Assist page</a> of the documentation has every step and option.</p>
+        </div>
+      </div>
+      <figure>
+        <div class="fig-scroll">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/tpu-assist-dark.webp">
+          <img src="assets/tpu-assist-light.webp" width="1402" height="440" loading="lazy" style="display:block;width:100%;min-width:900px;max-width:1100px;height:auto" alt="Three popups in Fluidd's style: one asks which extruder the TPU feed assist module is connected to, one lists the four steps to load TPU, and one asks whether TPU came out of the nozzle, with the buttons Yes and No, feed again.">
+        </picture>
+        </div>
+        <figcaption>AFC's own popups, shown in Fluidd.</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <section>
     <div class="wrap">
       <div class="head">
@@ -774,7 +802,7 @@
       <div class="spec-scroll">
         <table>
           <tbody>
-            <tr><th>Works with</th><td>Bambu Lab AMS 1 · AMS 2 Pro · AMS HT · AMS Lite, all stock and unmodified; BMCU, on any BMCU firmware; Bambu Lab's filament switch</td></tr>
+            <tr><th>Works with</th><td>Bambu Lab AMS 1 · AMS 2 Pro · AMS HT · AMS Lite, all stock and unmodified; BMCU, on any BMCU firmware; Bambu Lab's filament switch and TPU Feed Assist Module</td></tr>
             <tr><th>How many</th><td>4 boxed units (AMS 1, AMS 2 Pro or BMCU) + 8 HT per BridgeBox, 24 bays (Bambu's limit, not ours), or one AMS Lite on its own. A printer can run more than one BridgeBox</td></tr>
             <tr><th>Connects at</th><td>The filament buffer's 4-pin socket, the printer's own plug. On an AMS Lite, its cable in the A1's place</td></tr>
             <tr><th>Bus</th><td>RS-485, half-duplex, 1,228,800 baud</td></tr>

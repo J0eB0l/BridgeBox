@@ -27,6 +27,7 @@ nav:
       - AMS Lite: bridgebox/ams-lite.md
       - BMCU: bridgebox/bmcu.md
       - Filament Switch: bridgebox/filament-switch.md
+      - TPU Feed Assist: bridgebox/tpu-assist.md
       - Firmware Updates: bridgebox/firmware.md
       - Touchscreen Display: bridgebox/display.md
       - Klipper Commands: bridgebox/commands.md

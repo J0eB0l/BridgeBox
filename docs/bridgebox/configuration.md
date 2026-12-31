@@ -112,6 +112,11 @@ its tag. Setting either in a section turns it back on.
     Keep `unit_uid`, `ams_index` and the `mc_*` options out of the chain section. `unit_uid` stops Klipper, and the
     others address a single unit, not a whole chain.
 
+## TPU feed assist
+
+The `tpu_*` options for Bambu Lab's TPU Feed Assist Module go in the first chain's section and count for the whole
+printer. They are all optional and are listed under [TPU Feed Assist](tpu-assist.md#options).
+
 ## Model and bay sections
 
 A section named after a model applies to every unit of that model. A section named after a bay applies to that bay

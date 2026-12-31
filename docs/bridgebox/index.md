@@ -83,6 +83,11 @@ tube first. See [When a spool runs out](spools.md#when-a-spool-runs-out).
 With Bambu Lab's filament switch on the bus, a lane can load into either of two extruders. AFC sets the switch for
 every load and moves lanes between the extruders as a print needs them. See [Filament Switch](filament-switch.md).
 
+### TPU feed assist
+
+Bambu Lab's TPU Feed Assist Module runs off the BridgeBox's power. `AFC_TPU_ASSIST` sets a toolhead up for it, gives the
+TPU a `T#` of its own and leads you through the load with popups. See [TPU Feed Assist](tpu-assist.md).
+
 ### Hot-swap
 
 Plug a unit in while Klipper runs and it claims a bay, with its lanes and `T#` showing up right away. Each unit

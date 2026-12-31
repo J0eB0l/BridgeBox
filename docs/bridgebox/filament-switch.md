@@ -154,4 +154,4 @@ pool_switch: 1
 Most of these open a prompt to pick from when run without their arguments. On a printer with more than one switch, add
 `SWITCH=<name>`; the switch a chain made is named after the chain.
 
-[Next step: Firmware Updates](firmware.md){ .md-button }
+[Next step: TPU Feed Assist](tpu-assist.md){ .md-button }
