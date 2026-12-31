@@ -7,7 +7,8 @@ the load. Run the command again to unload the TPU or turn the module off.
 
 ## Connecting it
 
-- Plug the module's 4-pin power cable into one of the BridgeBox's two AMS ports. The other port runs your units.
+- Plug the module's 4-pin power cable into one of the BridgeBox's two AMS ports, or into a free 6-pin port of an AMS
+  with the 4-pin to 6-pin adapter that comes with the module. An AMS passes the BridgeBox's power on to it.
 - Run a PTFE tube from the module's outlet to the toolhead you want to print TPU with. Put the spool on a holder in front
   of the module's inlet.
 - There is no section to add. The first `[AFC_BridgeBox]` chain brings the command, on any extruder of the printer.

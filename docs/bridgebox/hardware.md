@@ -17,7 +17,8 @@ limit on units is for the whole BridgeBox, not for each port.
 - **BMCU:** it goes on the same bus and has a buffer of its own in every lane. Switch off the BridgeBox's supply before
   you plug it in or take it out. See [BMCU](bmcu.md#connecting-it).
 - **Filament switch:** it goes on the bus with the units. See [Filament Switch](filament-switch.md).
-- **TPU Feed Assist Module:** it takes its power from one of the two ports. See [TPU Feed Assist](tpu-assist.md).
+- **TPU Feed Assist Module:** it takes its power from one of the two ports, or from a free port of an AMS
+  with the adapter that comes with it. See [TPU Feed Assist](tpu-assist.md).
 - **AMS Lite:** it has no buffer. BridgeBox goes on the AMS Lite's own cable, in the place of the A1, and nothing else
   can share that bus. See [AMS Lite](ams-lite.md).
 
