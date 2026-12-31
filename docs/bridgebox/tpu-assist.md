@@ -5,6 +5,13 @@ buckle or drag in the tube. It takes its power from the BridgeBox, and `AFC_TPU_
 Mainsail, Fluidd or KlipperScreen ask which extruder the module is on, set that toolhead up for it and lead you through
 the load. Run the command again to unload the TPU or turn the module off.
 
+This simulated walkthrough sets it up on a Snapmaker U1's e3, from the cable to loaded TPU (70 seconds, no sound):
+
+<video controls preload="none" playsinline width="1920" height="1080" poster="../../assets/video/tpu-assist-u1-e3-2026-12-31.webp" style="display:block;width:100%;height:auto;border-radius:.4rem" aria-label="Simulated walkthrough: plugging the TPU Feed Assist Module into the BridgeBox, turning TPU assist on for extruder e3 of a Snapmaker U1, the steps by hand at the toolhead, and loading the TPU">
+  <source src="../../assets/video/tpu-assist-u1-e3-2026-12-31.mp4" type="video/mp4">
+  <a href="../../assets/video/tpu-assist-u1-e3-2026-12-31.mp4">Download the TPU assist video (MP4)</a>
+</video>
+
 ## Connecting it
 
 - Plug the module's 4-pin power cable into one of the BridgeBox's two AMS ports, or into a free 6-pin port of an AMS
