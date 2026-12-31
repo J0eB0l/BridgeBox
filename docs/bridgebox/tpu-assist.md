@@ -17,7 +17,13 @@ The module takes TPU from 85A to 95A HF.
 
 ## Turning it on
 
-Run `AFC_TPU_ASSIST` while no print is running and pick the extruder. A printer with one extruder skips this step.
+TPU assist is off until you turn it on. While no print is running, run this in the console:
+
+```gcode
+AFC_TPU_ASSIST
+```
+
+Then pick the extruder the module is on. A printer with one extruder skips this step.
 
 <figure markdown="span">
   ![Two popups: one asks which extruder the module is connected to, the next offers to unload the toolhead and turn TPU assist on](../assets/images/bridgebox/tpu-turn-on-light.webp){ width="760" loading=lazy }
@@ -64,7 +70,13 @@ The lane's material is set to TPU. Its color, temperatures and Spoolman spool ca
 
 ## Unloading and turning it off
 
-Run `AFC_TPU_ASSIST` again. The menu offers to load, unload or turn it off.
+Run the same command again:
+
+```gcode
+AFC_TPU_ASSIST
+```
+
+The menu offers to load, unload or turn it off.
 
 <figure markdown="span">
   ![The TPU assist menu with the buttons Load, Unload and Turn off](../assets/images/bridgebox/tpu-menu-light.webp){ width="372" loading=lazy }
