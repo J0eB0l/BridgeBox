@@ -4,6 +4,14 @@ BridgeBox is installed with the AFC-Klipper-Add-On installer, the same way as an
 writes a single `[AFC_BridgeBox]` section, and that section builds every unit, lane, hub and sensor for the AMS units
 on the bus.
 
+This simulated walkthrough installs a BridgeBox over WiFi, joins it to the network from a phone and plugs in an AMS 2 Pro
+and an AMS HT (82 seconds, no sound):
+
+<video controls preload="none" playsinline width="1920" height="1080" poster="../../assets/video/bridgebox-wifi-install-2027-01-01.webp" style="display:block;width:100%;height:auto;border-radius:.4rem" aria-label="Simulated walkthrough: running AFC's installer with the BridgeBox set to WiFi only, joining it to your WiFi from a phone, then plugging in an AMS 2 Pro and an AMS HT, with the popups and their lanes showing up in Fluidd">
+  <source src="../../assets/video/bridgebox-wifi-install-2027-01-01.mp4" type="video/mp4">
+  <a href="../../assets/video/bridgebox-wifi-install-2027-01-01.mp4">Download the WiFi setup video (MP4)</a>
+</video>
+
 !!! note
 
     All examples in this section assume that you are running the commands on the SBC that runs Klipper and the

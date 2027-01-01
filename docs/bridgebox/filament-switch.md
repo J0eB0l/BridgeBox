@@ -9,6 +9,14 @@ BridgeBox chain, AFC sets the switch for every load and moves lanes between the 
   ![The filament switch: inlets IN-A and IN-B at one end, outlets OUT-A and OUT-B stacked at the other](../assets/images/bridgebox/filament-switch-2026-12-dark.webp){ width="640" loading=lazy }
 </figure>
 
+This simulated walkthrough plugs in two AMS units, each with its own buffer, and sets the switch up from its prompt
+(106 seconds, no sound):
+
+<video controls preload="none" playsinline width="1920" height="1080" poster="../../assets/video/bridgebox-filament-switch-2027-01-01.webp" style="display:block;width:100%;height:auto;border-radius:.4rem" aria-label="Simulated walkthrough: installing with the filament switch turned on, plugging in two AMS units and the switch, setting the switch up from its popup in Fluidd, and moving a lane to the other toolhead">
+  <source src="../../assets/video/bridgebox-filament-switch-2027-01-01.mp4" type="video/mp4">
+  <a href="../../assets/video/bridgebox-filament-switch-2027-01-01.mp4">Download the filament switch video (MP4)</a>
+</video>
+
 ## How it is plumbed
 
 - The switch goes on the BridgeBox's bus with the units.

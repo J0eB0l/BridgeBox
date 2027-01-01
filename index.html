@@ -169,6 +169,9 @@
   /* ── video ───────────────────────────────────────── */
   .video-frame{background:#000;border:1px solid var(--deep-rule);border-radius:4px;overflow:hidden;aspect-ratio:16/9}
   .video-frame video{display:block;width:100%;height:100%}
+  .setup-videos{display:grid;gap:clamp(1.6rem,4vw,2.4rem);margin-top:2.4rem}
+  .setup-videos figure{min-width:0}
+  @media (min-width:760px){.setup-videos{grid-template-columns:1fr 1fr}}
   .band{background:var(--sunken);border-top:1px solid var(--rule-soft);border-bottom:1px solid var(--rule-soft)}
   .head{display:flex;flex-direction:column;gap:.55rem;margin-bottom:1.6rem;max-width:var(--measure)}
 
@@ -302,6 +305,22 @@
           <source src="assets/video/bridgebox-overview-2026-12-28-bmcu.mp4" type="video/mp4">
           <a href="assets/video/bridgebox-overview-2026-12-28-bmcu.mp4">Download the BridgeBox video (MP4)</a>
         </video>
+      </div>
+      <div class="setup-videos" id="setup-videos">
+        <figure>
+          <video controls preload="none" playsinline width="1920" height="1080" poster="assets/video/bridgebox-wifi-install-2027-01-01.webp" style="display:block;width:100%;height:auto;border-radius:12px" aria-label="Simulated walkthrough: running AFC's installer with the BridgeBox set to WiFi only, joining it to your WiFi from a phone, then plugging in an AMS 2 Pro and an AMS HT, with the popups and their lanes showing up in Fluidd">
+            <source src="assets/video/bridgebox-wifi-install-2027-01-01.mp4" type="video/mp4">
+            <a href="assets/video/bridgebox-wifi-install-2027-01-01.mp4">Download the WiFi setup video (MP4)</a>
+          </video>
+          <figcaption><strong>Setting it up over WiFi.</strong> The installer, joining your WiFi from a phone, then an AMS 2 Pro and an AMS HT showing up in Fluidd as they are plugged in. A simulation, 82 seconds, no sound.</figcaption>
+        </figure>
+        <figure>
+          <video controls preload="none" playsinline width="1920" height="1080" poster="assets/video/bridgebox-filament-switch-2027-01-01.webp" style="display:block;width:100%;height:auto;border-radius:12px" aria-label="Simulated walkthrough: installing with the filament switch turned on, plugging in two AMS units and the switch, setting the switch up from its popup in Fluidd, and moving a lane to the other toolhead">
+            <source src="assets/video/bridgebox-filament-switch-2027-01-01.mp4" type="video/mp4">
+            <a href="assets/video/bridgebox-filament-switch-2027-01-01.mp4">Download the filament switch video (MP4)</a>
+          </video>
+          <figcaption><strong>Two AMS units and a filament switch.</strong> Both units and the switch are plugged in, and the switch is set up from its popup to feed two toolheads. A simulation, 106 seconds, no sound.</figcaption>
+        </figure>
       </div>
     </div>
   </section>
