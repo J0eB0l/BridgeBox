@@ -18,7 +18,7 @@ Setting it up with AFC: **[bridgebox.dev/docs](https://bridgebox.dev/docs/)**
 
 <sub>Plays on bridgebox.dev. Or [download the MP4](assets/video/bridgebox-overview-2026-12-28-bmcu.mp4) (23 MB).</sub>
 
-Two short simulated walkthroughs are [on the same page](https://bridgebox.dev/#setup-videos): [setting it up over WiFi](assets/video/bridgebox-wifi-install-2027-01-01.mp4) (82 seconds) and [two AMS units with a filament switch](assets/video/bridgebox-filament-switch-2027-01-01.mp4) (106 seconds).
+Two short simulated walkthroughs are [on the same page](https://bridgebox.dev/#setup-videos): [setting it up over WiFi](assets/video/bridgebox-wifi-install-2027-01-01.mp4) (82 seconds) and [two AMS units with a filament switch](assets/video/bridgebox-filament-switch-2027-01-01-b.mp4) (102 seconds).
 
 ## Why BridgeBox?
 
